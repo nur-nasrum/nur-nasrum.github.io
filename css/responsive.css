@@ -1,7 +1,7 @@
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle,
   .rail-links .hero-link,
-  .research-card,
+  .research-item,
   .collaborator-card,
   .more-btn {
     transition: none !important;

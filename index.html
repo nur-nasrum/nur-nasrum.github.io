@@ -165,39 +165,55 @@
             <h2>Research</h2>
 
             <ul class="research-list">
-              <li class="research-card is-patent">
-                <figure class="research-media">
-                  <img src="assets/research/boot-scheduling.svg" width="480" height="300" alt="Schematic comparing a sequential boot timeline with a classifier-scheduled boot that runs early tasks in parallel" loading="lazy">
-                  <figcaption>Illustrative schematic</figcaption>
-                </figure>
+              <li class="research-item is-patent">
                 <div class="research-body">
-                  <span class="research-kind">Patent · A1 graded</span>
-                  <h3 class="research-title">Boot-Path Scheduling Optimization for Wearables</h3>
-                  <p class="research-meta">Samsung R&amp;D Institute Bangladesh · Filing in progress · Aug 2025</p>
-                  <p class="research-summary">Analyzed boot latency on low-power wearable devices and built a novel classifier that adaptively schedules tasks for parallel, early execution without disrupting critical boot-path operations.</p>
-                  <div class="research-metric"><strong>−4 s</strong> average boot time</div>
+                  <div class="research-status">Accepted (Graded Highest: A1) · Aug 2025</div>
+                  <div class="research-title">Boot-Path Scheduling Optimization for Wearables</div>
+                  <p class="research-summary">Analyzed boot latency on low-power wearable devices and built a novel classifier that adaptively schedules tasks for parallel, early execution without disrupting critical boot-path operations. <strong>Reduced average boot time by 4 seconds</strong> through this scheduling methodology. Being filed in all major overseas patent offices.</p>
                   <div class="research-footer">
                     <div class="research-tags"><span class="tag accent">System-level Optimization</span><span class="tag accent">Task Scheduling</span><span class="tag">Parallel Processing</span><span class="tag">Machine Learning</span></div>
                   </div>
                 </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Schematic comparing a sequential boot with a classifier-scheduled boot that runs early tasks in parallel, saving about four seconds">
+                    <text class="fig-label" x="10" y="16">Baseline</text>
+                    <rect class="fig-box" x="10" y="22" width="44" height="18"/><rect class="fig-box" x="58" y="22" width="44" height="18"/><rect class="fig-box" x="106" y="22" width="44" height="18"/><rect class="fig-box" x="154" y="22" width="44" height="18"/><rect class="fig-box" x="202" y="22" width="44" height="18"/>
+                    <text class="fig-label gold" x="10" y="64">Classifier-scheduled</text>
+                    <rect class="fig-box accent" x="10" y="70" width="44" height="18"/><rect class="fig-box accent" x="58" y="70" width="44" height="18"/><rect class="fig-box accent" x="106" y="70" width="44" height="18"/>
+                    <rect class="fig-box gold" x="34" y="92" width="44" height="14"/><rect class="fig-box gold" x="82" y="92" width="44" height="14"/><rect class="fig-box gold" x="58" y="110" width="44" height="14"/>
+                    <path class="fig-line gold" d="M150 56 V47 M246 56 V47 M150 52 H246"/>
+                    <path class="fig-line" d="M150 40 V56 M246 40 V56" stroke-dasharray="2 2"/>
+                    <text class="fig-text gold" x="198" y="70" text-anchor="middle">−4 s</text>
+                    <text class="fig-label" x="10" y="142">Critical path · Early parallel</text>
+                  </svg>
+                  <figcaption>Fig. Illustrative schematic</figcaption>
+                </figure>
               </li>
 
-              <li class="research-card">
-                <figure class="research-media">
-                  <img src="assets/research/rlhf-pipeline.svg" width="480" height="300" alt="Flowchart: NIMH counseling techniques become Bangla datasets, then instruction fine-tuning, then RLHF with PPO, then an eight-dimension evaluation" loading="lazy">
-                  <figcaption>Training and evaluation pipeline</figcaption>
-                </figure>
+              <li class="research-item">
                 <div class="research-body">
-                  <span class="research-kind">Undergraduate Thesis · IUTOIC · 2024</span>
-                  <h3 class="research-title">Leveraging RLHF with Instruction Fine-Tuning for Improving LLM Responses in Bangla Conversations</h3>
-                  <p class="research-meta">T. Rahman, S. Mahmud, <span class="me">N. Nasrum</span></p>
-                  <p class="research-summary">Explored instruction fine-tuning and RLHF to adapt open-weight LLMs for mental-health counseling in Bangla, in collaboration with the psychiatry team at the National Institute of Mental Health (NIMH). Built an eight-dimension evaluation framework to benchmark fine-tuned Gemma and Mistral variants trained with Proximal Policy Optimization (PPO).</p>
-                  <div class="research-metric"><strong>8</strong> evaluation dimensions</div>
+                  <div class="research-venue">IUTOIC-REPO · 2024</div>
+                  <div class="research-title">Leveraging RLHF with Instruction Fine-Tuning for Improving LLM Responses in Bangla Conversations</div>
+                  <div class="research-authors">T. Rahman, S. Mahmud, <span class="me">N. Nasrum</span></div>
+                  <p class="research-summary">Explored instruction fine-tuning and RLHF to adapt open-weight LLMs for mental-health counseling in Bangla, in collaboration with the psychiatry team at the National Institute of Mental Health (NIMH). Built an <strong>eight-dimension evaluation framework</strong> to benchmark fine-tuned Gemma and Mistral variants trained with Proximal Policy Optimization (PPO).</p>
                   <div class="research-footer">
                     <div class="research-tags"><span class="tag accent">RLHF</span><span class="tag accent">SFT</span><span class="tag">PPO</span><span class="tag">LLM Benchmark</span></div>
-                    <a class="research-link" href="https://repository.iutoic-dhaka.edu/items/2d90a902-d923-48e5-a1a3-7ccbf4b59c0e/full" target="_blank" rel="noopener">Thesis ↗</a>
+                    <div><a class="research-link" href="https://repository.iutoic-dhaka.edu/items/2d90a902-d923-48e5-a1a3-7ccbf4b59c0e/full" target="_blank" rel="noopener">Link ↗</a></div>
                   </div>
                 </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Flowchart: NIMH-guided Bangla datasets, then instruction fine-tuning, then RLHF with PPO, then an eight-dimension evaluation">
+                    <defs><marker id="fig-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+                    <rect class="fig-box" x="40" y="8" width="180" height="24"/><text class="fig-text" x="130" y="24" text-anchor="middle">NIMH-guided Bangla data</text>
+                    <path class="fig-line" d="M130 32 V44" marker-end="url(#fig-head)"/>
+                    <rect class="fig-box" x="40" y="46" width="180" height="24"/><text class="fig-text" x="130" y="62" text-anchor="middle">Instruction tuning (SFT)</text>
+                    <path class="fig-line" d="M130 70 V82" marker-end="url(#fig-head)"/>
+                    <rect class="fig-box" x="40" y="84" width="180" height="24"/><text class="fig-text" x="130" y="100" text-anchor="middle">RLHF (PPO)</text>
+                    <path class="fig-line" d="M130 108 V120" marker-end="url(#fig-head)"/>
+                    <rect class="fig-box accent" x="40" y="122" width="180" height="24"/><text class="fig-text" x="130" y="138" text-anchor="middle">8-dimension evaluation</text>
+                  </svg>
+                  <figcaption>Fig. Training and evaluation pipeline</figcaption>
+                </figure>
               </li>
             </ul>
           </section>

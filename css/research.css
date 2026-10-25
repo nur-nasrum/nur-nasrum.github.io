@@ -1,124 +1,94 @@
-/* Research: patent and thesis cards, each with a figure */
+/* Research: patent and thesis entries, each with a small figure */
 .research-list {
   container-type: inline-size;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
-.research-card {
-  --card-accent: var(--accent);
-  --card-tint: var(--surface);
+.research-item {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: 22px;
-  padding: 18px;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+  align-items: start;
+  padding: 17px 18px;
   border: 1px solid var(--border-strong);
-  border-left: 4px solid var(--card-accent);
   border-radius: 8px;
-  background: var(--card-tint);
+  background: var(--surface);
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
-.research-card:hover {
+.research-item:hover {
+  border-color: var(--hover-border);
   box-shadow: var(--shadow);
   transform: translateY(-1px);
 }
 
-.research-card.is-patent {
-  --card-accent: var(--gold);
-  --card-tint: var(--gold-soft);
-}
-
-/* Figure: always a dark plate so the same artwork works in both themes */
-.research-media {
-  margin: 0;
-  align-self: start;
+.research-item.is-patent {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
   border-radius: 6px;
-  overflow: hidden;
-  background: #0f1722;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 15px 18px;
 }
 
-.research-media img {
-  display: block;
-  width: 100%;
-  height: auto;
+.research-item.is-patent:hover {
+  border-color: var(--border);
+  border-left-color: var(--gold);
 }
 
-.research-media figcaption {
-  padding: 6px 10px 7px;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  color: #9fb0c3;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.research-kind {
-  display: inline-block;
+.research-status,
+.research-venue {
   font-family: var(--mono);
   font-size: 0.72rem;
-  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--card-accent);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
-.is-patent .research-kind {
-  background: var(--gold);
-  color: var(--gold-ink);
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-weight: 600;
+.research-status {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.research-venue {
+  color: var(--accent);
 }
 
 .research-title {
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: var(--text);
-  line-height: 1.35;
+  line-height: 1.4;
   margin-bottom: 6px;
 }
 
-.research-meta {
+.is-patent .research-title {
+  font-weight: 600;
+}
+
+.research-authors {
   font-size: 0.83rem;
   color: var(--secondary);
   margin-bottom: 8px;
 }
 
-.research-meta .me {
+.research-authors .me {
   color: var(--text);
   font-weight: 600;
 }
 
 .research-summary {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.65;
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+
+.research-summary strong {
   color: var(--text);
-  margin-bottom: 12px;
-}
-
-.research-metric {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 5px 12px;
-  border: 1px solid var(--card-accent);
-  border-radius: 6px;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.research-metric strong {
-  font-family: var(--serif);
-  font-size: 1.1rem;
   font-weight: 600;
-  color: var(--card-accent);
 }
 
 .research-footer {
@@ -151,12 +121,89 @@
   border-bottom: none !important;
 }
 
-@container (max-width: 640px) {
-  .research-card {
+/* Figure: drawn with the page's own tokens, so it follows light and dark */
+.research-fig {
+  margin: 0;
+}
+
+.research-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.research-fig figcaption {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.fig-box {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.fig-box.accent {
+  fill: var(--accent-light);
+  stroke: var(--accent);
+}
+
+.fig-box.gold {
+  fill: none;
+  stroke: var(--gold);
+}
+
+.fig-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.fig-line.gold {
+  stroke: var(--gold);
+}
+
+.fig-arrow {
+  fill: var(--muted);
+}
+
+.fig-text {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  fill: var(--text);
+}
+
+.fig-label {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.fig-label.gold {
+  fill: var(--gold);
+}
+
+.fig-text.gold {
+  fill: var(--gold);
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@container (max-width: 620px) {
+  .research-item {
     grid-template-columns: 1fr;
   }
 
-  .research-media {
-    max-width: 400px;
+  .research-fig {
+    max-width: 320px;
   }
 }
