@@ -19,6 +19,10 @@
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
+.research-item.no-fig {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .research-item:hover {
   border-color: var(--hover-border);
   box-shadow: var(--shadow);
@@ -133,14 +137,6 @@
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--bg);
-}
-
-.research-fig figcaption {
-  margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
 }
 
 .fig-box {

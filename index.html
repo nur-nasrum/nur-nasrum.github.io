@@ -41,7 +41,9 @@
         <ul class="nav-links">
           <li><a href="#intro">Intro</a></li>
           <li><a href="#news">News</a></li>
+          <li><a href="#patents">Patents</a></li>
           <li><a href="#research">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#collaborations">Collaborations</a></li>
           <li><a href="#sessions">Talks</a></li>
           <li><a href="#grants">Grants</a></li>
@@ -160,10 +162,9 @@
             <button class="more-btn" id="moreBtn" aria-expanded="false">Show more ↓</button>
           </section>
 
-          <!-- Research -->
-          <section id="research">
-            <h2>Research</h2>
-
+          <!-- Patents -->
+          <section id="patents">
+            <h2>Patents</h2>
             <ul class="research-list">
               <li class="research-item is-patent">
                 <div class="research-body">
@@ -186,10 +187,15 @@
                     <text class="fig-text gold" x="198" y="70" text-anchor="middle">−4 s</text>
                     <text class="fig-label" x="10" y="142">Critical path · Early parallel</text>
                   </svg>
-                  <figcaption>Fig. Illustrative schematic</figcaption>
                 </figure>
               </li>
+            </ul>
+          </section>
 
+          <!-- Research -->
+          <section id="research">
+            <h2>Research</h2>
+            <ul class="research-list">
               <li class="research-item">
                 <div class="research-body">
                   <div class="research-venue">IUTOIC-REPO · 2024</div>
@@ -212,8 +218,76 @@
                     <path class="fig-line" d="M130 108 V120" marker-end="url(#fig-head)"/>
                     <rect class="fig-box accent" x="40" y="122" width="180" height="24"/><text class="fig-text" x="130" y="138" text-anchor="middle">8-dimension evaluation</text>
                   </svg>
-                  <figcaption>Fig. Training and evaluation pipeline</figcaption>
                 </figure>
+              </li>
+              <li class="research-item">
+                <div class="research-body">
+                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · 2025</div>
+                  <div class="research-title">Fluid Intake Estimation via Dual-Channel Sensing</div>
+                  <p class="research-summary">Proposed an intake-tracking framework that pairs an in-ear bone-conduction acoustic sensor with an IMU to capture internal swallow vibrations and macro-motion artifacts at once. Designed a <strong>multi-modal feature fusion pipeline</strong> joining frequency-domain acoustic signals with kinematic data, and a supervised learning algorithm to predict fluid intake.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">Sensor Fusion</span><span class="tag accent">Feature Extraction</span><span class="tag">Time/Frequency Domain Analysis</span><span class="tag">Supervised Learning</span></div>
+                  </div>
+                </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Flowchart: in-ear acoustic and IMU signals feed a feature fusion stage that yields a fluid intake estimate">
+                    <defs><marker id="fig-head-fluid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+                    <rect class="fig-box" x="14" y="14" width="112" height="28"/><text class="fig-text" x="70" y="32" text-anchor="middle">In-ear acoustic</text>
+                    <rect class="fig-box" x="134" y="14" width="112" height="28"/><text class="fig-text" x="190" y="32" text-anchor="middle">IMU</text>
+                    <path class="fig-line" d="M70 42 V54 H130 V62" marker-end="url(#fig-head-fluid)"/><path class="fig-line" d="M190 42 V54 H130"/>
+                    <rect class="fig-box" x="40" y="64" width="180" height="28"/><text class="fig-text" x="130" y="82" text-anchor="middle">Feature fusion</text>
+                    <path class="fig-line" d="M130 92 V104" marker-end="url(#fig-head-fluid)"/>
+                    <rect class="fig-box accent" x="40" y="106" width="180" height="28"/><text class="fig-text" x="130" y="124" text-anchor="middle">Fluid intake estimate</text>
+                  </svg>
+                </figure>
+              </li>
+              <li class="research-item">
+                <div class="research-body">
+                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · 2024</div>
+                  <div class="research-title">Unintended Screen Wake Reduction in Smart Watches</div>
+                  <p class="research-summary">Found that accelerometer and gyroscope raise-to-wake detection caused frequent false wakes, a notable source of battery drain. Built a <strong>BLE-ranging calibration scheme</strong> that locates the user's face and fuses it with gyroscope orientation, waking the screen only when the watch is confirmed to be facing the user.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">Gyroscope Sensing</span><span class="tag accent">Geometric Calibration</span><span class="tag">Angle of Arrival</span><span class="tag">BLE Ranging</span></div>
+                  </div>
+                </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Flowchart: BLE ranging and gyroscope orientation feed a facing-user check that decides the screen wake">
+                    <defs><marker id="fig-head-wake" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+                    <rect class="fig-box" x="14" y="14" width="112" height="28"/><text class="fig-text" x="70" y="32" text-anchor="middle">BLE ranging</text>
+                    <rect class="fig-box" x="134" y="14" width="112" height="28"/><text class="fig-text" x="190" y="32" text-anchor="middle">Gyroscope</text>
+                    <path class="fig-line" d="M70 42 V54 H130 V62" marker-end="url(#fig-head-wake)"/><path class="fig-line" d="M190 42 V54 H130"/>
+                    <rect class="fig-box" x="40" y="64" width="180" height="28"/><text class="fig-text" x="130" y="82" text-anchor="middle">Facing-user check</text>
+                    <path class="fig-line" d="M130 92 V104" marker-end="url(#fig-head-wake)"/>
+                    <rect class="fig-box accent" x="40" y="106" width="180" height="28"/><text class="fig-text" x="130" y="124" text-anchor="middle">Screen wake</text>
+                  </svg>
+                </figure>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Projects -->
+          <section id="projects">
+            <h2>Projects</h2>
+            <ul class="research-list">
+              <li class="research-item no-fig">
+                <div class="research-body">
+                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · 2026</div>
+                  <div class="research-title">Autonomous Patentability Reasoning and Evaluator</div>
+                  <p class="research-summary">Built a layout-aware PDF extraction pipeline that parses patent disclosures into claim trees, dependencies and prior-art blocks. Designed a <strong>LangGraph agent</strong> combining BM25 and BGE-M3 retrieval with a DeepSeek-R1 reasoning core to decompose claims, map prior art and flag hallucinated citations through a reflection node, then scored novelty and non-obviousness from single- and multi-document prior-art coverage.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">LangGraph</span><span class="tag accent">DeepSeek-R1</span><span class="tag">Qdrant</span><span class="tag">BGE-M3</span><span class="tag">Python</span></div>
+                  </div>
+                </div>
+              </li>
+              <li class="research-item no-fig">
+                <div class="research-body">
+                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · 2024 – present</div>
+                  <div class="research-title">SysUI: System Services and UI for Galaxy Watches</div>
+                  <p class="research-summary">Develop and maintain SysUI components for Notifications, Bluetooth, Health Services, Battery, Always-on Display and System Settings, shipped in <a href="https://www.samsung.com/us/watches/galaxy-watch8/" target="_blank" rel="noopener">Galaxy Watch8</a> and <a href="https://www.samsung.com/us/watches/galaxy-watch9/" target="_blank" rel="noopener">Watch9</a>. Built a <strong>custom XML-to-C/C++ pipeline</strong> that offloads AoD graphics to the low-power MCU without waking the main processor, and diagnosed race conditions, stale state, janky frames, memory leaks and lifecycle issues across interdependent components.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">Wear OS</span><span class="tag accent">Jetpack Compose</span><span class="tag">Embedded C/C++</span><span class="tag">Perfetto</span></div>
+                  </div>
+                </div>
               </li>
             </ul>
           </section>
