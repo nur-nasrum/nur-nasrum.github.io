@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="480" height="300" fill="#0f1722"/>
+
+  <text x="24" y="34" fill="#9fb0c3" font-size="15" letter-spacing="1">BASELINE BOOT</text>
+  <g>
+    <rect x="24" y="44" width="76" height="28" rx="4" fill="#3b4a5d"/>
+    <rect x="104" y="44" width="76" height="28" rx="4" fill="#3b4a5d"/>
+    <rect x="184" y="44" width="76" height="28" rx="4" fill="#3b4a5d"/>
+    <rect x="264" y="44" width="76" height="28" rx="4" fill="#3b4a5d"/>
+    <rect x="344" y="44" width="76" height="28" rx="4" fill="#3b4a5d"/>
+  </g>
+  <text x="24" y="90" fill="#6f8196" font-size="14">tasks run one after another on the boot path</text>
+
+  <line x1="24" y1="112" x2="456" y2="112" stroke="#243142" stroke-width="1"/>
+
+  <text x="24" y="140" fill="#ffd166" font-size="15" letter-spacing="1">CLASSIFIER-SCHEDULED BOOT</text>
+  <rect x="24" y="152" width="76" height="28" rx="4" fill="#58a6ff"/>
+  <rect x="104" y="152" width="76" height="28" rx="4" fill="#58a6ff"/>
+  <rect x="184" y="152" width="76" height="28" rx="4" fill="#58a6ff"/>
+  <text x="62" y="170" fill="#0f1722" font-size="13" font-weight="600" text-anchor="middle">critical</text>
+  <text x="142" y="170" fill="#0f1722" font-size="13" font-weight="600" text-anchor="middle">critical</text>
+  <text x="222" y="170" fill="#0f1722" font-size="13" font-weight="600" text-anchor="middle">critical</text>
+
+  <rect x="64" y="184" width="70" height="22" rx="4" fill="#ffd166"/>
+  <rect x="138" y="184" width="70" height="22" rx="4" fill="#ffd166" fill-opacity="0.75"/>
+  <rect x="104" y="210" width="90" height="22" rx="4" fill="#ffd166" fill-opacity="0.55"/>
+  <text x="272" y="199" fill="#ffd166" font-size="14">early, parallel tasks</text>
+  <text x="272" y="224" fill="#6f8196" font-size="14">chosen by the ML classifier</text>
+
+  <line x1="260" y1="166" x2="344" y2="166" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="420" y1="58" x2="420" y2="166" stroke="#243142" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M344 166 L420 166" stroke="#ffd166" stroke-width="2"/>
+  <path d="M344 158 L344 174 M420 158 L420 174" stroke="#ffd166" stroke-width="2"/>
+  <text x="382" y="148" fill="#ffd166" font-size="20" font-weight="700" text-anchor="middle">−4 s</text>
+
+  <text x="24" y="276" fill="#6f8196" font-size="13">Schematic only. Not to scale and not actual device data.</text>
+</svg>

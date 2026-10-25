@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="css/nav.css">
     <link rel="stylesheet" href="css/rail.css">
     <link rel="stylesheet" href="css/news.css">
-    <link rel="stylesheet" href="css/publications.css">
+    <link rel="stylesheet" href="css/research.css">
     <link rel="stylesheet" href="css/sections.css">
     <link rel="stylesheet" href="css/proof-viewer.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -41,7 +41,7 @@
         <ul class="nav-links">
           <li><a href="#intro">Intro</a></li>
           <li><a href="#news">News</a></li>
-          <li><a href="#publications">Publications</a></li>
+          <li><a href="#research">Research</a></li>
           <li><a href="#collaborations">Collaborations</a></li>
           <li><a href="#sessions">Talks</a></li>
           <li><a href="#grants">Grants</a></li>
@@ -160,42 +160,43 @@
             <button class="more-btn" id="moreBtn" aria-expanded="false">Show more ↓</button>
           </section>
 
-          <!-- Publications -->
-          <section id="publications">
-            <h2>Publications</h2>
+          <!-- Research -->
+          <section id="research">
+            <h2>Research</h2>
 
-            <p class="pub-subsection-title">Patents</p>
-            <ul class="patent-list">
-              <li class="patent-item">
-                <div class="patent-status">Accepted (Graded Highest: A1) · Samsung Electronics Co Ltd · Aug 2025</div>
-                <div class="patent-title">Wearable Boot Time Optimization</div>
-                <div class="patent-meta">Samsung R&D Institute, Bangladesh</div>
+            <ul class="research-list">
+              <li class="research-card is-patent">
+                <figure class="research-media">
+                  <img src="assets/research/boot-scheduling.svg" width="480" height="300" alt="Schematic comparing a sequential boot timeline with a classifier-scheduled boot that runs early tasks in parallel" loading="lazy">
+                  <figcaption>Illustrative schematic</figcaption>
+                </figure>
+                <div class="research-body">
+                  <span class="research-kind">Patent · A1 graded</span>
+                  <h3 class="research-title">Boot-Path Scheduling Optimization for Wearables</h3>
+                  <p class="research-meta">Samsung R&amp;D Institute Bangladesh · Filing in progress · Aug 2025</p>
+                  <p class="research-summary">Analyzed boot latency on low-power wearable devices and built a novel classifier that adaptively schedules tasks for parallel, early execution without disrupting critical boot-path operations.</p>
+                  <div class="research-metric"><strong>−4 s</strong> average boot time</div>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">System-level Optimization</span><span class="tag accent">Task Scheduling</span><span class="tag">Parallel Processing</span><span class="tag">Machine Learning</span></div>
+                  </div>
+                </div>
               </li>
-            </ul>
 
-            <p class="pub-subsection-title">Under Review</p>
-            <ul class="patent-list">
-              <li class="patent-item">
-                <div class="patent-status">Prior Art Search: Passed · Building Proof-of-Concept</div>
-                <div class="patent-title">Fluid Intake Estimation via Dual-Channel Acoustic Sensing</div>
-                <div class="patent-meta">Samsung R&D Institute, Bangladesh</div>
-              </li>
-              <li class="patent-item">
-                <div class="patent-status">Prior Art Search: Ongoing</div>
-                <div class="patent-title">Extending Field of View in Motion Photography Assisted by Head Mounted Wearables</div>
-                <div class="patent-meta">Samsung R&D Institute, Bangladesh</div>
-              </li>
-            </ul>
-
-            <p class="pub-subsection-title">Undergraduate Thesis</p>
-            <ul class="pub-list">
-              <li class="pub-item">
-                <div class="pub-venue">IUTOIC-REPO · 2024</div>
-                <div class="pub-title">Leveraging RLHF with Instruction Fine-Tuning for Improving LLM Responses in Bangla Conversations</div>
-                <div class="pub-authors">T. Rahman, S. Mahmud, <span class="me">N. Nasrum</span></div>
-                <div class="pub-footer">
-                  <div class="pub-tags"><span class="tag accent">RLHF</span><span class="tag accent">SFT</span><span class="tag">PPO</span></div>
-                  <div class="pub-links"><a class="pub-link" href="https://repository.iutoic-dhaka.edu/items/2d90a902-d923-48e5-a1a3-7ccbf4b59c0e/full" target="_blank">Link ↗</a></div>
+              <li class="research-card">
+                <figure class="research-media">
+                  <img src="assets/research/rlhf-pipeline.svg" width="480" height="300" alt="Flowchart: NIMH counseling techniques become Bangla datasets, then instruction fine-tuning, then RLHF with PPO, then an eight-dimension evaluation" loading="lazy">
+                  <figcaption>Training and evaluation pipeline</figcaption>
+                </figure>
+                <div class="research-body">
+                  <span class="research-kind">Undergraduate Thesis · IUTOIC · 2024</span>
+                  <h3 class="research-title">Leveraging RLHF with Instruction Fine-Tuning for Improving LLM Responses in Bangla Conversations</h3>
+                  <p class="research-meta">T. Rahman, S. Mahmud, <span class="me">N. Nasrum</span></p>
+                  <p class="research-summary">Explored instruction fine-tuning and RLHF to adapt open-weight LLMs for mental-health counseling in Bangla, in collaboration with the psychiatry team at the National Institute of Mental Health (NIMH). Built an eight-dimension evaluation framework to benchmark fine-tuned Gemma and Mistral variants trained with Proximal Policy Optimization (PPO).</p>
+                  <div class="research-metric"><strong>8</strong> evaluation dimensions</div>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">RLHF</span><span class="tag accent">SFT</span><span class="tag">PPO</span><span class="tag">LLM Benchmark</span></div>
+                    <a class="research-link" href="https://repository.iutoic-dhaka.edu/items/2d90a902-d923-48e5-a1a3-7ccbf4b59c0e/full" target="_blank" rel="noopener">Thesis ↗</a>
+                  </div>
                 </div>
               </li>
             </ul>

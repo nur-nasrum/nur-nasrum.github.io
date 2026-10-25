@@ -97,7 +97,7 @@ footer {
 }
 
 [data-theme="dark"] .tag.accent,
-[data-theme="dark"] .pub-link,
+[data-theme="dark"] .research-link,
 [data-theme="dark"] .proof-link {
   color: #fff;
   font-weight: 600;
