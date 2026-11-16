@@ -9,7 +9,7 @@
 
 .research-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-columns: 260px minmax(0, 1fr);
   align-items: stretch;
   overflow: hidden;
   border: 1px solid var(--border-strong);
@@ -153,12 +153,13 @@
 
 /* Figure: fills the card's right edge; drawn with the page tokens so it follows light and dark */
 .research-fig {
+  order: -1;
   margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 14px;
-  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   background: var(--bg);
 }
 
@@ -272,8 +273,7 @@
   }
 
   .research-fig {
-    order: -1;
-    border-left: none;
+    border-right: none;
     border-bottom: 1px solid var(--border);
   }
 

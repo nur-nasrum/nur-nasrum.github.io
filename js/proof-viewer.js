@@ -1,5 +1,7 @@
 // Opens certificates/badges (images and PDFs hosted on this site) in an overlay.
 // Links: <a href="proofs/x.pdf" data-proof data-type="pdf|image" data-title="...">
+// Add data-doc to a document that may be downloaded and whose links should work (the CV);
+// certificates get no download/open buttons and no context menu.
 // Without JS, or with Ctrl/Cmd/middle-click, the link opens the file normally.
 
 const PDFJS_VERSION = '3.11.174';
@@ -44,6 +46,9 @@ function build() {
   closeBtn = root.querySelector('.proof-close');
 
   closeBtn.addEventListener('click', close);
+  // Certificates: no right-click save or drag-out (a deterrent; the files are still public URLs).
+  stage.addEventListener('contextmenu', (e) => { if (root.classList.contains('is-protected')) e.preventDefault(); });
+  stage.addEventListener('dragstart', (e) => { if (root.classList.contains('is-protected')) e.preventDefault(); });
   root.addEventListener('click', (e) => { if (e.target === root) close(); });
   document.addEventListener('keydown', onKeydown);
 }
@@ -92,38 +97,69 @@ function showError(url) {
   pager.hidden = true;
 }
 
-async function renderPage(n, width) {
+async function renderPage(n, width, withLinks) {
   const page = await pdfDoc.getPage(n);
   const base = page.getViewport({ scale: 1 });
   const dpr = window.devicePixelRatio || 1;
   const scale = Math.max(width / base.width, 0.1);
+  const cssViewport = page.getViewport({ scale });
   const viewport = page.getViewport({ scale: scale * dpr });
+
+  const wrap = document.createElement('div');
+  wrap.className = 'proof-page';
+  wrap.style.width = `${cssViewport.width}px`;
+  wrap.style.height = `${cssViewport.height}px`;
+
   const canvas = document.createElement('canvas');
-  canvas.className = 'proof-page';
   canvas.width = viewport.width;
   canvas.height = viewport.height;
-  canvas.style.width = `${viewport.width / dpr}px`;
+  canvas.style.width = `${cssViewport.width}px`;
+  canvas.style.height = `${cssViewport.height}px`;
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', `${titleEl.textContent}, page ${n} of ${pdfDoc.numPages}`);
+  wrap.appendChild(canvas);
   await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-  return canvas;
+
+  // Clickable link areas on top of the rendered page (the CV's own hyperlinks).
+  if (withLinks) {
+    const annotations = await page.getAnnotations();
+    annotations
+      .filter((a) => a.subtype === 'Link' && a.url)
+      .forEach((a) => {
+        const [x1, y1, x2, y2] = cssViewport.convertToViewportRectangle(a.rect);
+        const link = document.createElement('a');
+        link.className = 'proof-pdf-link';
+        link.href = a.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = a.url;
+        link.setAttribute('aria-label', a.url);
+        link.style.left = `${Math.min(x1, x2)}px`;
+        link.style.top = `${Math.min(y1, y2)}px`;
+        link.style.width = `${Math.abs(x2 - x1)}px`;
+        link.style.height = `${Math.abs(y2 - y1)}px`;
+        wrap.appendChild(link);
+      });
+  }
+  return wrap;
 }
 
 // Renders every page, stacked, so multi-page documents (the CV) scroll like a document.
-async function showPdf(url) {
+async function showPdf(url, isDoc) {
   const myToken = token;
   try {
     const pdfjs = await loadPdfjs();
     const doc = await pdfjs.getDocument(url).promise;
     if (myToken !== token) { doc.destroy(); return; }
     pdfDoc = doc;
-    const width = Math.min(stage.clientWidth - 24, 900);
+    // Comfortable reading width: fits the panel, never wider than a printed page reads well.
+    const width = Math.min(stage.clientWidth - 24, isDoc ? 780 : 860);
     const pages = document.createElement('div');
     pages.className = 'proof-pages';
     for (let n = 1; n <= doc.numPages; n += 1) {
-      const canvas = await renderPage(n, width);
+      const pageEl = await renderPage(n, width, isDoc);
       if (myToken !== token) return;
-      pages.appendChild(canvas);
+      pages.appendChild(pageEl);
       if (n === 1) { stage.replaceChildren(pages); stage.scrollTop = 0; }
     }
     if (doc.numPages > 1) {
@@ -139,6 +175,7 @@ function showImage(url, title) {
   const img = document.createElement('img');
   img.className = 'proof-image';
   img.alt = title;
+  img.draggable = false;
   img.onerror = () => showError(url);
   img.src = url;
   stage.replaceChildren(img);
@@ -152,9 +189,13 @@ function open(link) {
 
   const url = link.href;
   const title = link.dataset.title || 'Document';
+  const isDoc = link.hasAttribute('data-doc');
   titleEl.textContent = title;
   openLink.href = url;
   downloadLink.href = url;
+  openLink.hidden = !isDoc;
+  downloadLink.hidden = !isDoc;
+  root.classList.toggle('is-protected', !isDoc);
   pager.hidden = true;
 
   const loading = document.createElement('p');
@@ -167,7 +208,7 @@ function open(link) {
   requestAnimationFrame(() => root.classList.add('is-visible'));
   closeBtn.focus();
 
-  if (link.dataset.type === 'pdf') showPdf(url);
+  if (link.dataset.type === 'pdf') showPdf(url, isDoc);
   else showImage(url, title);
 }
 

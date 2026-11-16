@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="css/research.css">
     <link rel="stylesheet" href="css/sections.css">
     <link rel="stylesheet" href="css/proof-viewer.css">
+    <link rel="stylesheet" href="css/activities.css">
     <link rel="stylesheet" href="css/aod.css">
     <link rel="stylesheet" href="css/responsive.css">
   </head>
@@ -46,8 +47,9 @@
           <li><a href="#research">Research</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#collaborations">Collaborations</a></li>
-          <li><a href="#sessions">Talks</a></li>
           <li><a href="#awards">Awards</a></li>
+          <li><a href="#sessions">Talks</a></li>
+          <li><a href="#activities">Activities</a></li>
           <li class="nav-indicator" aria-hidden="true"></li>
         </ul>
         <div class="nav-actions">
@@ -75,35 +77,35 @@
                 href="https://research.samsung.com/srbd"
                 target="_blank">Samsung Research</a></span>
           </p>
-          <span class="rail-status"><span class="rail-status-dot" aria-hidden="true"></span>PhD Applicant · Fall 2027</span>
-          <p class="rail-location"><i class="bi bi-geo-alt" aria-hidden="true"></i> Dhaka, Bangladesh</p>
+          <div class="rail-interests">
+            <p class="rail-label">Research interests</p>
+            <ul class="rail-interest-list">
+              <li>Human-Centered Interaction with Wearables</li>
+              <li>Biosensing</li>
+              <li>AI for Health</li>
+              <li>Ubiquitous Computing</li>
+              <li>Trustworthy ML</li>
+              <li>On-Device AI</li>
+            </ul>
+          </div>
           <div class="rail-icons">
+            <a class="rail-icon rail-icon-cv" href="data/CV_Nur_Nasrum.pdf" data-proof data-doc data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum" aria-label="Curriculum Vitae (PDF)" title="Curriculum Vitae"><i class="bi bi-file-earmark-person" aria-hidden="true"></i><span class="rail-icon-text">CV</span></a>
             <a class="rail-icon" href="mailto:nn.nasrum@gmail.com" aria-label="Email" title="Email"><i class="bi bi-envelope" aria-hidden="true"></i></a>
             <a class="rail-icon" href="https://scholar.google.com/citations?user=Hhc5IX8AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="bi bi-mortarboard" aria-hidden="true"></i></a>
             <a class="rail-icon" href="https://github.com/nur-nasrum" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
             <a class="rail-icon" href="https://linkedin.com/in/nur-nasrum" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
-          <a class="rail-cv" href="cv/Nur_Nasrum_CV.pdf" data-proof data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum">
-            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-            <span>Curriculum Vitae</span>
-            <span class="rail-cv-hint">PDF</span>
-          </a>
         </aside>
 
         <main class="content">
           <section id="intro">
             <h2>Intro</h2>
             <p class="hero-bio">
-              I am an R&D Engineer at <a href="https://research.samsung.com/srbd" target="_blank">Samsung Research Bangladesh</a>, where I work on wearable sensing pipelines and production systems for Galaxy devices. Previously, I was an undergraduate student and research assistant at <a href="https://www.iutoic-dhaka.edu/about">IUTOIC</a>. My research interest revolves around AI for Health, Acoustic and Physical Behavior Sensing, Ubiquitous Computing, Trustworthy ML — specifically designing sensors and AI architectures to more reliable, efficient and intelligent for assistive use cases.
+              I am an R&amp;D Engineer at <a href="https://research.samsung.com/srbd" target="_blank">Samsung Research Bangladesh</a>, where I work on wearable sensing pipelines and production systems for Galaxy devices. Previously, I was an undergraduate student and research assistant at <a href="https://www.iutoic-dhaka.edu/about">IUTOIC</a>. My research interests revolve around AI for Health, Acoustic and Physical Behavior Sensing, Ubiquitous Computing and Trustworthy ML — specifically, designing sensors and AI architectures that are more reliable, efficient and intelligent for assistive use cases.
             </p>
-            <div class="interests">
-              <span class="tag accent">Human-Centered Interaction with Wearables</span>
-              <span class="tag accent">Biosensing</span>
-              <span class="tag accent">AI for Health</span>
-              <span class="tag accent">Ubiquitous Computing</span>
-              <span class="tag">Trustworthy ML</span>
-              <span class="tag">On-Device AI</span>
-            </div>
+            <p class="hero-bio hero-note">
+              I am applying to PhD programs for <strong>Fall 2027</strong> and am open to graduate research opportunities, including research and teaching assistant (RA/TA) positions.
+            </p>
           </section>
 
           <!-- News -->
@@ -440,15 +442,6 @@
             </div>
           </section>
 
-          <!-- Sessions -->
-          <section id="sessions">
-            <h2>Talks</h2>
-            <ul class="session-list">
-              <li class="session-item"><span class="session-date">2026</span><span class="session-text"><strong>Journey of a Pull Request to A1 Patent</strong> — With my co-authors, I was invited by SRBD Tech Management to share our experience turning a project implementation into an A1-graded patent.</span></li>
-              <li class="session-item"><span class="session-date">2024</span><span class="session-text"><strong>Aligning LLMs with Instruction Fine-Tuning and RLHF</strong> — With my thesis teammates, I was invited to a seminar organized by the System and Software Lab to introduce LLM alignment techniques to early-career NLP researchers.</span></li>
-              <li class="session-item"><span class="session-date">2023</span><span class="session-text"><strong>Graph Theory and Problem Solving</strong> — A webinar organized by the IUT Programming Society for second-year students, where I shared my experience at ICPC with graph theory problems.</span></li>
-            </ul>
-          </section>
 
           <!-- Awards -->
           <section id="awards">
@@ -467,6 +460,93 @@
               <li><div class="award-item"><i class="bi bi-mortarboard award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Government Scholarships</span><span class="award-meta">SSC 2017–19 and HSC 2020–24, Bangladesh</span></span></div></li>
             </ul>
           </section>
+
+          <!-- Talks -->
+          <section id="sessions">
+            <h2>Talks</h2>
+            <ol class="talk-list">
+              <li class="talk">
+                <span class="talk-year">2026</span>
+                <span class="talk-dot" aria-hidden="true"><i class="bi bi-mic"></i></span>
+                <div class="talk-card">
+                  <div class="talk-meta"><span class="talk-kind">Invited talk</span> · SRBD Tech Management</div>
+                  <div class="talk-title">Journey of a Pull Request to A1 Patent</div>
+                  <p class="talk-desc">With my co-authors, I shared how a project implementation grew into an A1-graded patent.</p>
+                </div>
+              </li>
+              <li class="talk">
+                <span class="talk-year">2024</span>
+                <span class="talk-dot" aria-hidden="true"><i class="bi bi-easel"></i></span>
+                <div class="talk-card">
+                  <div class="talk-meta"><span class="talk-kind">Seminar</span> · System and Software Lab, IUT</div>
+                  <div class="talk-title">Aligning LLMs with Instruction Fine-Tuning and RLHF</div>
+                  <p class="talk-desc">With my thesis teammates, I introduced LLM alignment techniques to early-career NLP researchers.</p>
+                </div>
+              </li>
+              <li class="talk">
+                <span class="talk-year">2023</span>
+                <span class="talk-dot" aria-hidden="true"><i class="bi bi-broadcast"></i></span>
+                <div class="talk-card">
+                  <div class="talk-meta"><span class="talk-kind">Webinar</span> · IUT Programming Society</div>
+                  <div class="talk-title">Graph Theory and Problem Solving</div>
+                  <p class="talk-desc">For second-year students, I shared my ICPC experience with graph theory problems.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Activities -->
+          <section id="activities">
+            <h2>Activities</h2>
+            <div class="activity-grid">
+              <article class="activity-card" data-activity="events">
+                <button class="activity-media" type="button" aria-label="Open the Live Events gallery">
+                  <img class="activity-slide is-active" src="assets/activities/events/icpc.jpg" alt="ICPC Asia West Continent Final, with my team" data-caption="ICPC Asia West Continent Final, with my team" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/events/samsung_ai_poc.jpg" alt="Winners of the SRBD AI PoC Exhibition" data-caption="Winners of the SRBD AI PoC Exhibition" loading="lazy" decoding="async" draggable="false">
+                  <span class="activity-count" aria-hidden="true">1 / 2</span>
+                  <span class="activity-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                </button>
+                <div class="activity-body">
+                  <h3 class="activity-title"><svg class="act-icon act-stage" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 h8 v4.5 a4 4 0 0 1 -8 0 z"/><path d="M8 5.5 H5.5 a2.5 2.5 0 0 0 2.6 3.6 M16 5.5 h2.5 a2.5 2.5 0 0 1 -2.6 3.6"/><path d="M12 12.5 V16 M9 19.5 h6 M10 16 h4 v3.5 h-4 z"/><path class="stage-spark s1" d="M19.5 14.5 l0.6 1.4 1.4 0.6 -1.4 0.6 -0.6 1.4 -0.6 -1.4 -1.4 -0.6 1.4 -0.6 z"/><path class="stage-spark s2" d="M4.2 13.6 l0.4 1 1 0.4 -1 0.4 -0.4 1 -0.4 -1 -1 -0.4 1 -0.4 z"/></svg><span>Live Events</span></h3>
+                  <p class="activity-desc">Building and competing in the room: the ICPC Asia West Continent Final with my team, and the SRBD AI PoC Exhibition, where our team won first place.</p>
+                </div>
+              </article>
+              <article class="activity-card" data-activity="marathon">
+                <button class="activity-media" type="button" aria-label="Open the Marathon gallery">
+                  <img class="activity-slide is-active" src="assets/activities/marathon/first_running_event.jpg" alt="Finisher, Dhaka International Marathon 2025" data-caption="Finisher, Dhaka International Marathon 2025" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/marathon/half_marathon1.jpg" alt="Half marathon" data-caption="Half marathon" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/marathon/half_marathon2.jpg" alt="Half marathon" data-caption="Half marathon" loading="lazy" decoding="async" draggable="false">
+                  <span class="activity-count" aria-hidden="true">1 / 3</span>
+                  <span class="activity-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                </button>
+                <div class="activity-body">
+                  <h3 class="activity-title"><svg class="act-icon act-run" viewBox="0 0 24 24" aria-hidden="true"><g class="run-body"><circle cx="14" cy="4.2" r="2"/><path d="M13.2 7.2 L11 13"/><g class="run-arm-a"><path d="M12.6 8.6 L9 10.6"/></g><g class="run-arm-b"><path d="M12.6 8.6 L16 10.4"/></g><g class="run-leg-a"><path d="M11 13 L8.4 17.2 L5.6 18"/></g><g class="run-leg-b"><path d="M11 13 L13.6 16.8 L13 20.6"/></g></g></svg><span>Marathon</span></h3>
+                  <p class="activity-desc">Running keeps me consistent, and gives me plenty of my own wearable data to study. I started with the Dhaka International Marathon 2025 and have since run half marathons.</p>
+                </div>
+              </article>
+              <article class="activity-card" data-activity="photography">
+                <button class="activity-media" type="button" aria-label="Open the Photography gallery">
+                  <img class="activity-slide is-active" src="assets/activities/photography/photo-01.jpg" alt="Brick arches over misty water at dusk" data-caption="Brick arches over misty water at dusk" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-02.jpg" alt="Sunset over a playing field" data-caption="Sunset over a playing field" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-03.jpg" alt="Red-brick building and pine under a clear sky" data-caption="Red-brick building and pine under a clear sky" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-04.jpg" alt="Golden hour on a boat" data-caption="Golden hour on a boat" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-05.jpg" alt="Sun breaking through the trees" data-caption="Sun breaking through the trees" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-06.jpg" alt="Trees along a red cliff face" data-caption="Trees along a red cliff face" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-07.jpg" alt="A brick column and a curving wall" data-caption="A brick column and a curving wall" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-08.jpg" alt="Looking up through an atrium" data-caption="Looking up through an atrium" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-09.jpg" alt="An infinity pool above the trees and the sea" data-caption="An infinity pool above the trees and the sea" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-10.jpg" alt="Clouds over the beach" data-caption="Clouds over the beach" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-11.jpg" alt="Patterns in wet sand" data-caption="Patterns in wet sand" loading="lazy" decoding="async" draggable="false">
+                  <span class="activity-count" aria-hidden="true">1 / 11</span>
+                  <span class="activity-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                </button>
+                <div class="activity-body">
+                  <h3 class="activity-title"><svg class="act-icon act-cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5 h3.2 l1.6-2.2 h7.4 l1.6 2.2 h3.2 v10 h-17 z"/><circle class="cam-lens" cx="12" cy="13.3" r="3.4"/><path class="cam-blade" d="M12 9.9 V13.3 M12 13.3 L15 15"/><circle class="cam-flash" cx="18" cy="10.6" r="0.9"/></svg><span>Photography</span></h3>
+                  <p class="activity-desc">I photograph light, architecture and open landscapes, mostly on my phone, around campus and on my travels.</p>
+                </div>
+              </article>
+            </div>
+          </section>
         </main>
       </div>
 
@@ -483,53 +563,29 @@
     <!-- Low power mode: a one-screen, always-on-display style overview -->
     <div class="aod" id="aod" role="dialog" aria-modal="true" aria-label="Low power overview" hidden>
       <div class="aod-face">
-        <div class="aod-clock">
-          <div class="aod-time" id="aod-time" aria-hidden="true">--:--</div>
-          <div class="aod-date" id="aod-date" aria-hidden="true"></div>
-        </div>
         <div class="aod-id">
           <div class="aod-name">Nur Nasrum</div>
           <div class="aod-role">Wearable sensing · On-device AI · AI for health</div>
-          <div class="aod-status"><span class="aod-dot" aria-hidden="true"></span>PhD Applicant · Fall 2027</div>
+          <div class="aod-status">Applying for PhD · Fall 2027</div>
         </div>
-        <ul class="aod-grid">
-          <li class="aod-comp gold" style="--p: 100">
-            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
-            <span class="aod-value">A1</span>
-            <span class="aod-label">Highest-graded Samsung patent, now filing worldwide</span>
-          </li>
-          <li class="aod-comp accent" style="--p: 72">
-            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
-            <span class="aod-value">−4 s</span>
-            <span class="aod-label">Cut from average wearable boot time</span>
-          </li>
-          <li class="aod-comp accent" style="--p: 66">
-            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
-            <span class="aod-value">2</span>
-            <span class="aod-label">Galaxy Watch generations shipped worldwide</span>
-          </li>
-          <li class="aod-comp gold" style="--p: 80">
-            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
-            <span class="aod-value">4</span>
-            <span class="aod-label">Samsung awards in 2025–26</span>
-          </li>
-          <li class="aod-comp accent" style="--p: 91">
-            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
-            <span class="aod-value is-long">Top 20</span>
-            <span class="aod-label">of 225 teams, ICPC Dhaka Regional</span>
-          </li>
-          <li class="aod-comp accent" style="--p: 58">
-            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
-            <span class="aod-value">8</span>
-            <span class="aod-label">Dimension LLM evaluation, built with NIMH</span>
-          </li>
+        <canvas class="aod-wave" aria-hidden="true"></canvas>
+        <ul class="aod-primary">
+          <li class="aod-hl gold" tabindex="0" data-energy="1"><span class="aod-value">A1</span><span class="aod-label">Highest-graded Samsung patent, filing worldwide</span></li>
+          <li class="aod-hl gold" tabindex="0" data-energy="1"><span class="aod-value">−4 s</span><span class="aod-label">Cut from average wearable boot time</span></li>
+          <li class="aod-hl gold" tabindex="0" data-energy="1"><span class="aod-value">Top 20</span><span class="aod-label">ICPC Honorable Mention, Dhaka Regional, of 225 teams</span></li>
+        </ul>
+        <ul class="aod-secondary">
+          <li class="aod-hl blue" tabindex="0" data-energy="0.5"><span class="aod-value">2</span><span class="aod-label">Galaxy Watch generations shipped worldwide</span></li>
+          <li class="aod-hl blue" tabindex="0" data-energy="0.5"><span class="aod-value">4</span><span class="aod-label">Samsung awards in 2025–26</span></li>
+          <li class="aod-hl blue" tabindex="0" data-energy="0.5"><span class="aod-value">3</span><span class="aod-label">R&amp;D research projects at Samsung</span></li>
+          <li class="aod-hl blue" tabindex="0" data-energy="0.5"><span class="aod-value">Finalist</span><span class="aod-label">ICPC Asia West Continent Final</span></li>
         </ul>
         <div class="aod-actions">
           <a class="aod-btn" href="mailto:nn.nasrum@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> Email</a>
-          <a class="aod-btn" href="cv/Nur_Nasrum_CV.pdf" data-proof data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> CV</a>
+          <a class="aod-btn" href="data/CV_Nur_Nasrum.pdf" data-proof data-doc data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> CV</a>
           <button class="aod-btn aod-exit" type="button"><i class="bi bi-brightness-high" aria-hidden="true"></i> Full site</button>
         </div>
-        <p class="aod-hint">Tap anywhere or press Esc to wake</p>
+        <p class="aod-hint">Hover a highlight · Tap anywhere or press Esc to wake</p>
       </div>
     </div>
 

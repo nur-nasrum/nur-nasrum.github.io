@@ -122,6 +122,45 @@
   width: 100%;
 }
 
+.proof-page {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+
+.proof-stage .proof-page canvas {
+  display: block;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.proof-pdf-link {
+  position: absolute;
+  border: none !important;
+  border-radius: 2px;
+  transition: background 0.15s;
+}
+
+.proof-pdf-link:hover,
+.proof-pdf-link:focus-visible {
+  background: rgba(27, 90, 122, 0.12);
+  outline: 1px solid rgba(27, 90, 122, 0.4);
+}
+
+.proof-overlay.is-protected .proof-stage {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.proof-action[hidden] {
+  display: none;
+}
+
 .proof-image,
 .proof-stage canvas {
   display: block;

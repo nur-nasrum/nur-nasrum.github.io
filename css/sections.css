@@ -38,30 +38,127 @@
   line-height: 1.5;
 }
 
-/* Sessions */
-.session-list {
+/* Talks: a vertical timeline of cards */
+.talk-list {
+  --talk-year: 64px;
+  --talk-gap: 12px;
   list-style: none;
 }
 
-.session-item {
+.talk {
+  position: relative;
   display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 16px;
-  padding: 6px 0;
+  grid-template-columns: var(--talk-year) 28px minmax(0, 1fr);
+  gap: var(--talk-gap);
+  padding-bottom: 14px;
 }
 
-.session-date {
+.talk:last-child {
+  padding-bottom: 0;
+}
+
+/* the rail line runs through the dots */
+.talk::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--talk-year) + var(--talk-gap) + 13.5px);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.talk:first-child::before {
+  top: 24px;
+}
+
+.talk:last-child::before {
+  bottom: auto;
+  height: 24px;
+}
+
+.talk-year {
+  padding-top: 14px;
+  text-align: right;
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--muted);
-  padding-top: 2px;
-  white-space: nowrap;
 }
 
-.session-text {
-  font-size: 0.9rem;
-  color: var(--secondary);
+.talk-dot {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.8rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.talk-card {
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.talk:hover .talk-card {
+  border-color: var(--hover-border);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.talk:hover .talk-dot {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+[data-theme="dark"] .talk:hover .talk-dot {
+  color: var(--bg);
+}
+
+.talk-meta {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.talk-kind {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.talk-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.talk-desc {
+  font-size: 0.86rem;
   line-height: 1.6;
+  color: var(--secondary);
+}
+
+@media (max-width: 640px) {
+  .talk-list {
+    --talk-year: 40px;
+    --talk-gap: 8px;
+  }
 }
 
 /* Awards */

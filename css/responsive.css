@@ -1,14 +1,12 @@
 @media (prefers-reduced-motion: reduce) {
-  .rail-status-dot {
-    animation: none;
-  }
 
   .theme-toggle,
   .rail-icon,
-  .rail-cv,
   .research-item,
   .collaborator-card,
   .award-item,
+  .talk-card,
+  .talk-dot,
   .research-link,
   .more-btn {
     transition: none !important;
@@ -56,24 +54,19 @@
     text-align: center;
   }
 
-  .rail-status,
-  .rail-location,
+  .rail-interests {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .rail-interest-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px 16px;
+  }
+
   .rail-icons {
     width: 100%;
-    justify-content: center;
-  }
-
-  .rail-status {
-    width: auto;
-  }
-
-  .rail-location {
-    margin-top: 0;
-  }
-
-  .rail-cv {
-    width: 100%;
-    max-width: 320px;
   }
 }
 
@@ -139,9 +132,6 @@
     grid-template-columns: 76px 1fr;
   }
 
-  .session-item {
-    grid-template-columns: 76px 1fr;
-  }
 
   .collaborators-grid {
     grid-template-columns: 1fr;
