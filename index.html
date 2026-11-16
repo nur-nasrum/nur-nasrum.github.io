@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="css/research.css">
     <link rel="stylesheet" href="css/sections.css">
     <link rel="stylesheet" href="css/proof-viewer.css">
+    <link rel="stylesheet" href="css/aod.css">
     <link rel="stylesheet" href="css/responsive.css">
   </head>
 
@@ -46,12 +47,17 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#collaborations">Collaborations</a></li>
           <li><a href="#sessions">Talks</a></li>
-          <li><a href="#grants">Grants</a></li>
-          <!--<li><a href="#">CV</a></li>-->
+          <li><a href="#awards">Awards</a></li>
+          <li class="nav-indicator" aria-hidden="true"></li>
         </ul>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
-          <i class="bi bi-moon"></i><i class="bi bi-sun"></i>
-        </button>
+        <div class="nav-actions">
+          <button id="lp-toggle" class="lp-toggle" type="button" aria-label="Low power mode: one-screen overview" title="Low power mode" aria-pressed="false">
+            <i class="bi bi-smartwatch" aria-hidden="true"></i>
+          </button>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <i class="bi bi-moon" aria-hidden="true"></i><i class="bi bi-sun" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -69,13 +75,19 @@
                 href="https://research.samsung.com/srbd"
                 target="_blank">Samsung Research</a></span>
           </p>
-          <div class="rail-links">
-            <span class="hero-link location"><i class="bi bi-geo-alt-fill"></i> Dhaka, Bangladesh</span>
-            <a class="hero-link" href="mailto:nn.nasrum@gmail.com"><i class="bi bi-envelope-fill"></i> Email</a>
-            <a class="hero-link" href="https://scholar.google.com/citations?user=Hhc5IX8AAAAJ&hl=en" target="_blank"><i class="bi bi-mortarboard-fill"></i> Google Scholar</a>
-            <a class="hero-link" href="https://github.com/nur-nasrum" target="_blank"><i class="bi bi-github"></i> GitHub</a>
-            <a class="hero-link" href="https://linkedin.com/in/nur-nasrum" target="_blank"><i class="bi bi-linkedin"></i> LinkedIn</a>
+          <span class="rail-status"><span class="rail-status-dot" aria-hidden="true"></span>PhD Applicant · Fall 2027</span>
+          <p class="rail-location"><i class="bi bi-geo-alt" aria-hidden="true"></i> Dhaka, Bangladesh</p>
+          <div class="rail-icons">
+            <a class="rail-icon" href="mailto:nn.nasrum@gmail.com" aria-label="Email" title="Email"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+            <a class="rail-icon" href="https://scholar.google.com/citations?user=Hhc5IX8AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="bi bi-mortarboard" aria-hidden="true"></i></a>
+            <a class="rail-icon" href="https://github.com/nur-nasrum" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+            <a class="rail-icon" href="https://linkedin.com/in/nur-nasrum" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
+          <a class="rail-cv" href="cv/Nur_Nasrum_CV.pdf" data-proof data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum">
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+            <span>Curriculum Vitae</span>
+            <span class="rail-cv-hint">PDF</span>
+          </a>
         </aside>
 
         <main class="content">
@@ -204,7 +216,7 @@
                   <p class="research-summary">Explored instruction fine-tuning and RLHF to adapt open-weight LLMs for mental-health counseling in Bangla, in collaboration with the psychiatry team at the National Institute of Mental Health (NIMH). Built an <strong>eight-dimension evaluation framework</strong> to benchmark fine-tuned Gemma and Mistral variants trained with Proximal Policy Optimization (PPO).</p>
                   <div class="research-footer">
                     <div class="research-tags"><span class="tag accent">RLHF</span><span class="tag accent">SFT</span><span class="tag">PPO</span><span class="tag">LLM Benchmark</span></div>
-                    <div><a class="research-link" href="https://repository.iutoic-dhaka.edu/items/2d90a902-d923-48e5-a1a3-7ccbf4b59c0e/full" target="_blank" rel="noopener">Link ↗</a></div>
+                    <div class="research-links"><a class="research-link" href="https://repository.iutoic-dhaka.edu/items/2d90a902-d923-48e5-a1a3-7ccbf4b59c0e/full" target="_blank" rel="noopener">Link ↗</a></div>
                   </div>
                 </div>
                 <figure class="research-fig">
@@ -262,14 +274,7 @@
                   </svg>
                 </figure>
               </li>
-            </ul>
-          </section>
-
-          <!-- Projects -->
-          <section id="projects">
-            <h2>Projects</h2>
-            <ul class="research-list">
-              <li class="research-item no-fig">
+              <li class="research-item">
                 <div class="research-body">
                   <div class="research-venue">Samsung R&amp;D Institute Bangladesh · 2026</div>
                   <div class="research-title">Autonomous Patentability Reasoning and Evaluator</div>
@@ -278,16 +283,147 @@
                     <div class="research-tags"><span class="tag accent">LangGraph</span><span class="tag accent">DeepSeek-R1</span><span class="tag">Qdrant</span><span class="tag">BGE-M3</span><span class="tag">Python</span></div>
                   </div>
                 </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Pipeline: patent PDF parsed into a claim tree, hybrid retrieval, DeepSeek-R1 reasoning checked by a reflection node, then a novelty score">
+                    <defs><marker id="fig-head-agent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+                    <rect class="fig-box" x="14" y="9" width="100" height="24"/><text class="fig-text" x="64" y="25" text-anchor="middle">Patent PDF</text>
+                    <path class="fig-line" d="M114 21 H144" marker-end="url(#fig-head-agent)"/>
+                    <rect class="fig-box" x="146" y="9" width="100" height="24"/><text class="fig-text" x="196" y="25" text-anchor="middle">Claim tree</text>
+                    <path class="fig-line" d="M196 33 V39 H130 V43" marker-end="url(#fig-head-agent)"/>
+                    <rect class="fig-box" x="14" y="45" width="232" height="24"/><text class="fig-text" x="130" y="61" text-anchor="middle">BM25 + BGE-M3 retrieval</text>
+                    <path class="fig-line" d="M130 69 V79" marker-end="url(#fig-head-agent)"/>
+                    <rect class="fig-box" x="14" y="81" width="128" height="24"/><text class="fig-text" x="78" y="97" text-anchor="middle">DeepSeek-R1 reasoning</text>
+                    <path class="fig-line" d="M142 89 H164" marker-end="url(#fig-head-agent)"/><path class="fig-line" d="M168 97 H146" marker-end="url(#fig-head-agent)"/>
+                    <rect class="fig-box gold" x="166" y="81" width="80" height="24"/><text class="fig-text" x="206" y="97" text-anchor="middle">Reflection</text>
+                    <path class="fig-line" d="M78 105 V115" marker-end="url(#fig-head-agent)"/>
+                    <rect class="fig-box accent" x="14" y="117" width="232" height="24"/><text class="fig-text" x="130" y="133" text-anchor="middle">Novelty and non-obviousness score</text>
+                  </svg>
+                </figure>
               </li>
-              <li class="research-item no-fig">
+            </ul>
+          </section>
+
+          <!-- Projects -->
+          <section id="projects">
+            <h2>Projects</h2>
+            <ul class="research-list">
+              <li class="research-item">
                 <div class="research-body">
-                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · 2024 – present</div>
-                  <div class="research-title">SysUI: System Services and UI for Galaxy Watches</div>
-                  <p class="research-summary">Develop and maintain SysUI components for Notifications, Bluetooth, Health Services, Battery, Always-on Display and System Settings, shipped in <a href="https://www.samsung.com/us/watches/galaxy-watch8/" target="_blank" rel="noopener">Galaxy Watch8</a> and <a href="https://www.samsung.com/us/watches/galaxy-watch9/" target="_blank" rel="noopener">Watch9</a>. Built a <strong>custom XML-to-C/C++ pipeline</strong> that offloads AoD graphics to the low-power MCU without waking the main processor, and diagnosed race conditions, stale state, janky frames, memory leaks and lifecycle issues across interdependent components.</p>
+                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · One UI 8 Watch</div>
+                  <div class="research-title">One UI 8 Watch: Now Bar and Ongoing Activity System Services</div>
+                  <p class="research-summary">System services behind the Now Bar and Ongoing Activities, shipped worldwide on <strong>Galaxy Watch8</strong> with One UI 8 Watch.</p>
                   <div class="research-footer">
-                    <div class="research-tags"><span class="tag accent">Wear OS</span><span class="tag accent">Jetpack Compose</span><span class="tag">Embedded C/C++</span><span class="tag">Perfetto</span></div>
+                    <div class="research-tags"><span class="tag accent">Wear OS</span><span class="tag accent">System Services</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span></div>
+                    <div class="research-links"><a class="research-link" href="https://www.samsung.com/us/watches/galaxy-watch8/" target="_blank" rel="noopener">Galaxy Watch8 ↗</a></div>
                   </div>
                 </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Watch face showing an ongoing activity chip at the top and the Now Bar at the bottom">
+                    
+                    <circle class="fig-box" cx="80" cy="75" r="60"/>
+                    <text class="fig-text fig-clock" x="80" y="82" text-anchor="middle">10:08</text>
+                    <rect class="fig-box gold" x="60" y="34" width="40" height="11" rx="5.5"/>
+                    <rect class="fig-box accent" x="46" y="102" width="68" height="15" rx="7.5"/>
+                    <path class="fig-line" d="M100 40 H158"/><text class="fig-label" x="162" y="43">Ongoing activity</text>
+                    <path class="fig-line" d="M114 110 H158"/><text class="fig-label" x="162" y="113">Now Bar</text>
+                  </svg>
+                </figure>
+              </li>
+              <li class="research-item">
+                <div class="research-body">
+                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · One UI 9 Watch</div>
+                  <div class="research-title">One UI 9 Watch: Low Power System Services</div>
+                  <p class="research-summary">Low-power system services for <strong>Galaxy Watch9</strong> with One UI 9 Watch, built to keep the watch useful while the main processor stays asleep.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">Low-power Systems</span><span class="tag accent">Embedded C/C++</span><span class="tag">Perfetto</span><span class="tag">Wear OS</span></div>
+                    <div class="research-links"><a class="research-link" href="https://www.samsung.com/us/watches/galaxy-watch9/" target="_blank" rel="noopener">Galaxy Watch9 ↗</a></div>
+                  </div>
+                </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Watch with a dimmed always-on face drawn by a low-power MCU while the main processor sleeps">
+                    <defs><marker id="fig-head-lp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+                    <circle class="fig-box" cx="72" cy="75" r="58"/>
+                    <text class="fig-label fig-clock-dim" x="72" y="82" text-anchor="middle">10:08</text>
+                    <rect class="fig-box fig-sleep" x="156" y="22" width="92" height="34"/><text class="fig-text" x="202" y="38" text-anchor="middle">Main CPU</text><text class="fig-label" x="202" y="50" text-anchor="middle">asleep</text>
+                    <rect class="fig-box accent" x="156" y="94" width="92" height="34"/><text class="fig-text" x="202" y="110" text-anchor="middle">Low-power MCU</text><text class="fig-label" x="202" y="122" text-anchor="middle">draws AoD</text>
+                    <path class="fig-line" d="M156 111 H134" marker-end="url(#fig-head-lp)"/>
+                  </svg>
+                </figure>
+              </li>
+              <li class="research-item">
+                <div class="research-body">
+                  <div class="research-venue">Open source · Java</div>
+                  <div class="research-title">Symbolic</div>
+                  <p class="research-summary">A mobile app that turns handwritten mathematics into shareable Unicode text. Classification models recognize the letters, digits and symbols in each stroke, so an equation can be <strong>drawn instead of typed</strong>.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">Java</span><span class="tag accent">Handwriting Recognition</span><span class="tag">Classification</span><span class="tag">Mobile</span></div>
+                    <div class="research-links"><a class="research-link" href="https://github.com/nur-nasrum/Symbolic-App" target="_blank" rel="noopener">Code ↗</a></div>
+                  </div>
+                </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Handwritten stroke passes through a classifier and becomes Unicode math text">
+                    <defs><marker id="fig-head-sym" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+                    <rect class="fig-box" x="8" y="40" width="72" height="56"/>
+                    <path class="fig-ink" d="M20 82 C26 52, 36 50, 40 70 S52 88, 58 58 M60 74 L70 60"/>
+                    <path class="fig-line" d="M80 68 H92" marker-end="url(#fig-head-sym)"/>
+                    <rect class="fig-box" x="94" y="40" width="72" height="56"/><text class="fig-text" x="130" y="72" text-anchor="middle">Classifier</text>
+                    <path class="fig-line" d="M166 68 H178" marker-end="url(#fig-head-sym)"/>
+                    <rect class="fig-box accent" x="180" y="40" width="72" height="56"/><text class="fig-text fig-math" x="216" y="74" text-anchor="middle">∫ x² dx</text>
+                    <text class="fig-label" x="44" y="112" text-anchor="middle">Draw</text><text class="fig-label" x="130" y="112" text-anchor="middle">Recognize</text><text class="fig-label" x="216" y="112" text-anchor="middle">Share</text>
+                  </svg>
+                </figure>
+              </li>
+              <li class="research-item">
+                <div class="research-body">
+                  <div class="research-venue">Open source · Java</div>
+                  <div class="research-title">DSA-Automator</div>
+                  <p class="research-summary">A playground for data structures and algorithms: <strong>paint a structure on an artboard</strong>, then run tree, graph and math algorithms on it and watch each step unfold.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">Java</span><span class="tag accent">Algorithms</span><span class="tag">Visualization</span><span class="tag">Maven</span></div>
+                    <div class="research-links"><a class="research-link" href="https://github.com/nur-nasrum/DSA-Automator" target="_blank" rel="noopener">Code ↗</a></div>
+                  </div>
+                </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="A tree painted on an artboard with a traversal path highlighted, next to tree, graph and math algorithm groups">
+                    
+                    <rect class="fig-box" x="8" y="12" width="150" height="126"/><text class="fig-label" x="16" y="26">Artboard</text>
+                    <path class="fig-line" d="M83 46 L53 80 M83 46 L113 80 M113 80 L128 114"/>
+                    <path class="fig-line fig-path" d="M83 46 L53 80 L38 114 M53 80 L68 114"/>
+                    <circle class="fig-node accent" cx="83" cy="46" r="8"/><circle class="fig-node accent" cx="53" cy="80" r="8"/><circle class="fig-node" cx="113" cy="80" r="8"/>
+                    <circle class="fig-node accent" cx="38" cy="114" r="8"/><circle class="fig-node" cx="68" cy="114" r="8"/><circle class="fig-node" cx="128" cy="114" r="8"/>
+                    <text class="fig-label" x="172" y="26">Algorithms</text>
+                    <rect class="fig-box accent" x="172" y="34" width="78" height="26"/><text class="fig-text" x="211" y="51" text-anchor="middle">Tree</text>
+                    <rect class="fig-box" x="172" y="68" width="78" height="26"/><text class="fig-text" x="211" y="85" text-anchor="middle">Graph</text>
+                    <rect class="fig-box" x="172" y="102" width="78" height="26"/><text class="fig-text" x="211" y="119" text-anchor="middle">Math</text>
+                  </svg>
+                </figure>
+              </li>
+              <li class="research-item">
+                <div class="research-body">
+                  <div class="research-venue">Open source · C++</div>
+                  <div class="research-title">VisioLab</div>
+                  <p class="research-summary">Educational software that shows basic data structures at work inside real problems: <strong>browser history on two stacks</strong>, Huffman coding with a heap, a café scheduler on two queues and a hash table with linear probing.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">C++</span><span class="tag accent">Data Structures</span><span class="tag">Education</span><span class="tag">Visualization</span></div>
+                    <div class="research-links"><a class="research-link" href="https://raw.githubusercontent.com/nur-nasrum/VisioLab/master/Demo/Stack.gif" data-proof data-type="image" data-title="VisioLab: browser history on two stacks">Demo ↗</a><a class="research-link" href="https://github.com/nur-nasrum/VisioLab" target="_blank" rel="noopener">Code ↗</a></div>
+                  </div>
+                </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Four small data structures: a stack, a queue, a hash table with linear probing and a Huffman tree">
+                    
+                    <text class="fig-label" x="12" y="18">Stack</text>
+                    <rect class="fig-box accent" x="12" y="24" width="56" height="13"/><rect class="fig-box" x="12" y="39" width="56" height="13"/><rect class="fig-box" x="12" y="54" width="56" height="13"/>
+                    <text class="fig-label" x="136" y="18">Queue</text>
+                    <rect class="fig-box accent" x="136" y="32" width="24" height="18"/><rect class="fig-box" x="163" y="32" width="24" height="18"/><rect class="fig-box" x="190" y="32" width="24" height="18"/><rect class="fig-box" x="217" y="32" width="24" height="18"/>
+                    <text class="fig-label" x="12" y="88">Hash table</text>
+                    <rect class="fig-box" x="12" y="94" width="14" height="12"/><rect class="fig-box" x="28" y="94" width="56" height="12"/>
+                    <rect class="fig-box" x="12" y="108" width="14" height="12"/><rect class="fig-box accent" x="28" y="108" width="56" height="12"/>
+                    <rect class="fig-box" x="12" y="122" width="14" height="12"/><rect class="fig-box" x="28" y="122" width="56" height="12"/>
+                    <text class="fig-label" x="136" y="88">Huffman tree</text>
+                    <path class="fig-line" d="M190 100 L170 120 M190 100 L210 120 M170 120 L158 138 M170 120 L182 138"/>
+                    <circle class="fig-node accent" cx="190" cy="100" r="6"/><circle class="fig-node" cx="170" cy="120" r="6"/><circle class="fig-node" cx="210" cy="120" r="6"/><circle class="fig-node" cx="158" cy="138" r="6"/><circle class="fig-node" cx="182" cy="138" r="6"/>
+                  </svg>
+                </figure>
               </li>
             </ul>
           </section>
@@ -314,19 +450,22 @@
             </ul>
           </section>
 
-          <!-- Grants -->
-          <section id="grants">
-            <h2>Grants & Funding</h2>
-
-            <div class="grant-group">
-              <p class="grant-subsection-title">Grants I contributed to as a researcher</p>
-
-              <div class="grant-item contributed">
-                <div class="grant-title">Undergraduate Research Grant</div>
-                <div class="grant-meta">Received by System and Software Lab · 2024</div>
-                <div class="grant-desc">Contributed to research that applies large language models, aligned with the NIMH counseling techniques through RLHF and SFT, to support people with mental health conditions across Bangladesh.</div>
-              </div>
-            </div>
+          <!-- Awards -->
+          <section id="awards">
+            <h2>Awards</h2>
+            <ul class="award-list">
+              <li><div class="award-item"><i class="bi bi-trophy award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Intellect of the Quarter</span><span class="award-meta">Samsung Research · 2026</span></span></div></li>
+              <li><a class="award-item has-proof" href="proofs/samsung-innovation-excellence-certification.pdf" data-proof data-type="pdf" data-title="Excellence in Innovation, Q4 2025"><i class="bi bi-award award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Excellence in Innovation, Q4 2025</span><span class="award-meta">Samsung Research · 2025</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
+              <li><a class="award-item has-proof" href="proofs/samsung-dev-excellence-certification.pdf" data-proof data-type="pdf" data-title="Excellence in Development, Q3 2025"><i class="bi bi-award award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Excellence in Development, Q3 2025</span><span class="award-meta">Samsung Research · 2025</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
+              <li><div class="award-item"><i class="bi bi-lightbulb award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">SRBD AI PoC Champion</span><span class="award-meta">Samsung R&amp;D Institute Bangladesh · 2025</span></span></div></li>
+              <li><a class="award-item has-proof" href="proofs/samsung-professional-certification.pdf" data-proof data-type="pdf" data-title="Samsung Professional Certification"><i class="bi bi-patch-check award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Samsung Professional Certification</span><span class="award-meta">Samsung Electronics · 2024</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
+              <li><div class="award-item"><i class="bi bi-patch-check award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Samsung Advanced Certification</span><span class="award-meta">Samsung Electronics · 2023</span></span></div></li>
+              <li><a class="award-item has-proof" href="proofs/icpc-finalist-asia-west.png" data-proof data-type="image" data-title="ACM ICPC Asia West Continent Finalist"><i class="bi bi-globe2 award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">ACM ICPC Asia West Continent Finalist</span><span class="award-meta">Top 50 of 80 teams · 2024</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
+              <li><a class="award-item has-proof" href="proofs/2024-ICPC Asia Dhaka RC-Nur Nasrum-PLACE.pdf" data-proof data-type="pdf" data-title="ACM ICPC Dhaka Regional, Honorable Mention"><i class="bi bi-flag award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">ACM ICPC Dhaka Regional, Honorable Mention</span><span class="award-meta">Top 20 of 225 teams · 2023</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
+              <li><a class="award-item has-proof" href="proofs/leetcode-knight.png" data-proof data-type="image" data-title="LeetCode Knight"><i class="bi bi-shield-check award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">LeetCode Knight</span><span class="award-meta">Top 3% globally · 2023</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
+              <li><div class="award-item"><i class="bi bi-code-slash award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Google Code Jam</span><span class="award-meta">Top 20%, qualification round · 2022</span></span></div></li>
+              <li><div class="award-item"><i class="bi bi-mortarboard award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Government Scholarships</span><span class="award-meta">SSC 2017–19 and HSC 2020–24, Bangladesh</span></span></div></li>
+            </ul>
           </section>
         </main>
       </div>
@@ -341,6 +480,58 @@
       </footer>
     </div>
 
+    <!-- Low power mode: a one-screen, always-on-display style overview -->
+    <div class="aod" id="aod" role="dialog" aria-modal="true" aria-label="Low power overview" hidden>
+      <div class="aod-face">
+        <div class="aod-clock">
+          <div class="aod-time" id="aod-time" aria-hidden="true">--:--</div>
+          <div class="aod-date" id="aod-date" aria-hidden="true"></div>
+        </div>
+        <div class="aod-id">
+          <div class="aod-name">Nur Nasrum</div>
+          <div class="aod-role">Wearable sensing · On-device AI · AI for health</div>
+          <div class="aod-status"><span class="aod-dot" aria-hidden="true"></span>PhD Applicant · Fall 2027</div>
+        </div>
+        <ul class="aod-grid">
+          <li class="aod-comp gold" style="--p: 100">
+            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
+            <span class="aod-value">A1</span>
+            <span class="aod-label">Highest-graded Samsung patent, now filing worldwide</span>
+          </li>
+          <li class="aod-comp accent" style="--p: 72">
+            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
+            <span class="aod-value">−4 s</span>
+            <span class="aod-label">Cut from average wearable boot time</span>
+          </li>
+          <li class="aod-comp accent" style="--p: 66">
+            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
+            <span class="aod-value">2</span>
+            <span class="aod-label">Galaxy Watch generations shipped worldwide</span>
+          </li>
+          <li class="aod-comp gold" style="--p: 80">
+            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
+            <span class="aod-value">4</span>
+            <span class="aod-label">Samsung awards in 2025–26</span>
+          </li>
+          <li class="aod-comp accent" style="--p: 91">
+            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
+            <span class="aod-value is-long">Top 20</span>
+            <span class="aod-label">of 225 teams, ICPC Dhaka Regional</span>
+          </li>
+          <li class="aod-comp accent" style="--p: 58">
+            <span class="aod-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="aod-track" cx="50" cy="50" r="44"/><circle class="aod-arc" cx="50" cy="50" r="44" pathLength="100"/></svg></span>
+            <span class="aod-value">8</span>
+            <span class="aod-label">Dimension LLM evaluation, built with NIMH</span>
+          </li>
+        </ul>
+        <div class="aod-actions">
+          <a class="aod-btn" href="mailto:nn.nasrum@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> Email</a>
+          <a class="aod-btn" href="cv/Nur_Nasrum_CV.pdf" data-proof data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> CV</a>
+          <button class="aod-btn aod-exit" type="button"><i class="bi bi-brightness-high" aria-hidden="true"></i> Full site</button>
+        </div>
+        <p class="aod-hint">Tap anywhere or press Esc to wake</p>
+      </div>
+    </div>
 
     <script type="module" src="js/main.js"></script>
 

@@ -1,0 +1,249 @@
+/* Low power mode: an always-on-display style overview, dark in both themes */
+.aod-open {
+  overflow: hidden;
+}
+
+.aod {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: #000;
+  color: #c9d1d9;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.aod[hidden] {
+  display: none;
+}
+
+.aod.is-visible {
+  opacity: 1;
+}
+
+.aod-face {
+  width: min(880px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  text-align: center;
+  animation: aod-shift 48s ease-in-out infinite alternate;
+}
+
+/* Small drift, like the burn-in protection on a watch's always-on display */
+@keyframes aod-shift {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(3px, -2px); }
+  66% { transform: translate(-2px, 3px); }
+  100% { transform: translate(2px, 1px); }
+}
+
+.aod-time {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(3.4rem, 9vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #e6edf3;
+  font-variant-numeric: tabular-nums;
+}
+
+.aod-date {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6e7681;
+}
+
+.aod-name {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: #e6edf3;
+}
+
+.aod-role {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: #8b949e;
+}
+
+.aod-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #58a6ff;
+}
+
+.aod-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #58a6ff;
+}
+
+.aod-grid {
+  list-style: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.aod-comp {
+  --ring: #58a6ff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.aod-comp.gold {
+  --ring: #ffd166;
+}
+
+.aod-ring {
+  display: block;
+  width: 124px;
+  height: 124px;
+}
+
+.aod-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.aod-track {
+  fill: none;
+  stroke: #161b22;
+  stroke-width: 3;
+}
+
+.aod-arc {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: var(--p) 100;
+  opacity: 0.9;
+}
+
+.aod.is-visible .aod-arc {
+  animation: aod-arc 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes aod-arc {
+  from { stroke-dasharray: 0 100; }
+}
+
+.aod-value {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--ring);
+  white-space: nowrap;
+}
+
+.aod-value.is-long {
+  font-size: 1.35rem;
+}
+
+.aod-label {
+  max-width: 200px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #8b949e;
+}
+
+.aod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.aod-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #30363d !important;
+  background: transparent;
+  color: #c9d1d9;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.aod-btn:hover,
+.aod-btn:focus-visible {
+  color: #58a6ff;
+  border-color: #58a6ff !important;
+}
+
+.aod-btn:focus-visible {
+  outline: 2px solid #58a6ff;
+  outline-offset: 2px;
+}
+
+.aod-hint {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #484f58;
+}
+
+@media (max-width: 640px) {
+  .aod-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  .aod-ring {
+    width: 100px;
+    height: 100px;
+  }
+
+  .aod-value {
+    top: 50px;
+    font-size: 1.5rem;
+  }
+
+  .aod-value.is-long {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aod,
+  .aod-face,
+  .aod.is-visible .aod-arc {
+    animation: none;
+    transition: none;
+  }
+}

@@ -7,10 +7,9 @@ const PDFJS_URL = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION
 const PDFJS_WORKER = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
-let root, panel, titleEl, stage, openLink, downloadLink, pager, pageLabel, prevBtn, nextBtn, closeBtn;
+let root, panel, titleEl, stage, openLink, downloadLink, pager, pageLabel, closeBtn;
 let lastTrigger = null;
 let pdfDoc = null;
-let pageNum = 1;
 let token = 0;
 let pdfjsPromise = null;
 
@@ -30,9 +29,7 @@ function build() {
       </header>
       <div class="proof-stage" aria-live="polite"></div>
       <footer class="proof-pager" hidden>
-        <button class="proof-action" type="button" data-role="prev" aria-label="Previous page">←</button>
         <span class="proof-page-label"></span>
-        <button class="proof-action" type="button" data-role="next" aria-label="Next page">→</button>
       </footer>
     </div>`;
   document.body.appendChild(root);
@@ -44,22 +41,16 @@ function build() {
   downloadLink = root.querySelector('[data-role="download"]');
   pager = root.querySelector('.proof-pager');
   pageLabel = root.querySelector('.proof-page-label');
-  prevBtn = root.querySelector('[data-role="prev"]');
-  nextBtn = root.querySelector('[data-role="next"]');
   closeBtn = root.querySelector('.proof-close');
 
   closeBtn.addEventListener('click', close);
   root.addEventListener('click', (e) => { if (e.target === root) close(); });
-  prevBtn.addEventListener('click', () => goTo(pageNum - 1));
-  nextBtn.addEventListener('click', () => goTo(pageNum + 1));
   document.addEventListener('keydown', onKeydown);
 }
 
 function onKeydown(e) {
   if (!root || root.hidden) return;
   if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-  if (e.key === 'ArrowLeft' && pdfDoc) goTo(pageNum - 1);
-  if (e.key === 'ArrowRight' && pdfDoc) goTo(pageNum + 1);
   if (e.key !== 'Tab') return;
   const items = [...panel.querySelectorAll(FOCUSABLE)].filter((el) => !el.closest('[hidden]'));
   if (!items.length) return;
@@ -101,35 +92,24 @@ function showError(url) {
   pager.hidden = true;
 }
 
-async function renderPage(n, myToken) {
+async function renderPage(n, width) {
   const page = await pdfDoc.getPage(n);
-  if (myToken !== token) return;
   const base = page.getViewport({ scale: 1 });
-  const width = Math.min(stage.clientWidth - 24, 1000);
   const dpr = window.devicePixelRatio || 1;
   const scale = Math.max(width / base.width, 0.1);
   const viewport = page.getViewport({ scale: scale * dpr });
   const canvas = document.createElement('canvas');
+  canvas.className = 'proof-page';
   canvas.width = viewport.width;
   canvas.height = viewport.height;
   canvas.style.width = `${viewport.width / dpr}px`;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', `${titleEl.textContent}, page ${n}`);
+  canvas.setAttribute('aria-label', `${titleEl.textContent}, page ${n} of ${pdfDoc.numPages}`);
   await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-  if (myToken !== token) return;
-  stage.replaceChildren(canvas);
-  stage.scrollTop = 0;
+  return canvas;
 }
 
-async function goTo(n) {
-  if (!pdfDoc || n < 1 || n > pdfDoc.numPages) return;
-  pageNum = n;
-  pageLabel.textContent = `Page ${n} of ${pdfDoc.numPages}`;
-  prevBtn.disabled = n === 1;
-  nextBtn.disabled = n === pdfDoc.numPages;
-  try { await renderPage(n, token); } catch { showError(openLink.href); }
-}
-
+// Renders every page, stacked, so multi-page documents (the CV) scroll like a document.
 async function showPdf(url) {
   const myToken = token;
   try {
@@ -137,8 +117,19 @@ async function showPdf(url) {
     const doc = await pdfjs.getDocument(url).promise;
     if (myToken !== token) { doc.destroy(); return; }
     pdfDoc = doc;
-    pager.hidden = doc.numPages < 2;
-    await goTo(1);
+    const width = Math.min(stage.clientWidth - 24, 900);
+    const pages = document.createElement('div');
+    pages.className = 'proof-pages';
+    for (let n = 1; n <= doc.numPages; n += 1) {
+      const canvas = await renderPage(n, width);
+      if (myToken !== token) return;
+      pages.appendChild(canvas);
+      if (n === 1) { stage.replaceChildren(pages); stage.scrollTop = 0; }
+    }
+    if (doc.numPages > 1) {
+      pageLabel.textContent = `${doc.numPages} pages`;
+      pager.hidden = false;
+    }
   } catch {
     if (myToken === token) showError(url);
   }

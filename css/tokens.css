@@ -14,7 +14,8 @@
   --serif: 'EB Garamond', Georgia, serif;
   --sans: 'DM Sans', system-ui, sans-serif;
   --mono: 'JetBrains Mono', monospace;
-  --nav-bg: rgba(255, 255, 255, 0.92);
+  --nav-bg: rgba(251, 251, 247, 0.72);
+  --nav-elevated: 0 10px 30px rgba(31, 43, 38, 0.08);
   --nav-shadow: rgba(226, 226, 220, 0.55);
   --border-strong: rgba(226, 226, 220, 0.9);
   --hover-border: #b0c4e0;
@@ -36,7 +37,8 @@
   --border: #30363d;
   --tag-bg: #2a2f36;
   --shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-  --nav-bg: rgba(13, 17, 23, 0.92);
+  --nav-bg: rgba(13, 17, 23, 0.72);
+  --nav-elevated: 0 10px 30px rgba(0, 0, 0, 0.45);
   --nav-shadow: rgba(255, 255, 255, 0.05);
   --border-strong: #30363d;
   --hover-border: #58a6ff;

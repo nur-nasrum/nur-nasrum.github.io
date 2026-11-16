@@ -1,8 +1,15 @@
 @media (prefers-reduced-motion: reduce) {
+  .rail-status-dot {
+    animation: none;
+  }
+
   .theme-toggle,
-  .rail-links .hero-link,
+  .rail-icon,
+  .rail-cv,
   .research-item,
   .collaborator-card,
+  .award-item,
+  .research-link,
   .more-btn {
     transition: none !important;
   }
@@ -49,16 +56,24 @@
     text-align: center;
   }
 
-  .rail-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+  .rail-status,
+  .rail-location,
+  .rail-icons {
     width: 100%;
-    margin-top: 8px;
+    justify-content: center;
   }
 
-  .rail-links .hero-link {
-    flex: 0 1 auto;
+  .rail-status {
+    width: auto;
+  }
+
+  .rail-location {
+    margin-top: 0;
+  }
+
+  .rail-cv {
+    width: 100%;
+    max-width: 320px;
   }
 }
 
@@ -68,21 +83,40 @@
   }
 
   nav .inner {
-    padding: 10px 20px;
-    align-items: flex-start;
-    flex-direction: column;
+    padding: 8px 20px 0;
+    flex-wrap: wrap;
     min-height: auto;
-    gap: 8px;
+    gap: 4px 12px;
   }
 
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  /* One swipeable row of links instead of a tall wrapped block */
   .nav-links {
-    gap: 14px;
+    order: 3;
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    padding: 0 20px 8px;
+    gap: 18px;
+    flex-wrap: nowrap;
     justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links li {
+    flex: none;
   }
 
   section,
   #intro {
-    scroll-margin-top: 104px;
+    scroll-margin-top: 112px;
   }
 
   .rail {
@@ -100,10 +134,6 @@
     font-size: 1.8rem;
   }
 
-  .rail-links {
-    width: 100%;
-    max-width: 260px;
-  }
 
   .news-item {
     grid-template-columns: 76px 1fr;

@@ -41,6 +41,12 @@
   border-radius: 10px;
   box-shadow: var(--shadow);
   overflow: hidden;
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.proof-overlay.is-visible .proof-panel {
+  transform: none;
 }
 
 .proof-bar {
@@ -108,9 +114,18 @@
   background: var(--bg);
 }
 
+.proof-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
 .proof-image,
 .proof-stage canvas {
   display: block;
+  border-radius: 2px;
   max-width: 100%;
   height: auto;
   margin: 0 auto;
@@ -161,6 +176,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .proof-panel,
   .proof-overlay,
   .proof-action {
     transition: none;
