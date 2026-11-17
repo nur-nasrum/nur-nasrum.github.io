@@ -1,7 +1,10 @@
-// Activities: every 4 seconds the next card (in turn) advances to its next photo.
+// Activities: each card runs its own 3 s timer, offset by 1 s from its neighbour,
+// so the cards never change together. Each photo carries its own description
+// (data-desc), which swaps in with the photo.
 // Clicking a card opens a gallery with the description over the photo,
 // tabs to switch activity, arrows / swipe / keyboard to move between photos.
-const STEP_MS = 4000;
+const STEP_MS = 3000;
+const OFFSET_MS = 1000;
 const FOCUSABLE = 'button:not([disabled])';
 
 export function initActivities() {
@@ -12,39 +15,59 @@ export function initActivities() {
     card,
     title: card.querySelector('.activity-title span').textContent,
     icon: card.querySelector('.act-icon').outerHTML,
-    desc: card.querySelector('.activity-desc').textContent,
+    descEl: card.querySelector('.activity-desc'),
     slides: [...card.querySelectorAll('.activity-slide')],
     count: card.querySelector('.activity-count'),
     index: 0,
   }));
 
+  const descOf = (d, i) => d.slides[i].dataset.desc || '';
+
   const show = (d, i) => {
+    const next = (i + d.slides.length) % d.slides.length;
+    if (next === d.index) return;
     d.slides[d.index].classList.remove('is-active');
-    d.index = (i + d.slides.length) % d.slides.length;
+    d.index = next;
     d.slides[d.index].classList.add('is-active');
     d.count.textContent = `${d.index + 1} / ${d.slides.length}`;
+    // fade the description out, swap it, fade back in
+    d.descEl.classList.add('is-changing');
+    clearTimeout(d.descTimer);
+    d.descTimer = setTimeout(() => {
+      d.descEl.textContent = descOf(d, d.index);
+      d.descEl.classList.remove('is-changing');
+    }, 300);
   };
 
-  // ---- auto rotation, one card per step
+  // ---- auto rotation: an independent timer per card, staggered
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let turn = 0;
-  let timer = null;
-  let hovered = null;
   let galleryOpen = false;
+  let running = false;
 
-  const step = () => {
-    if (galleryOpen || document.hidden) return;
-    const d = data[turn % data.length];
-    turn += 1;
-    if (d.card !== hovered && d.slides.length > 1) show(d, d.index + 1);
-  };
-  const start = () => { if (!reduced && !timer) timer = setInterval(step, STEP_MS); };
-  const stop = () => { clearInterval(timer); timer = null; };
-
-  cards.forEach((card) => {
-    card.addEventListener('mouseenter', () => { hovered = card; });
-    card.addEventListener('mouseleave', () => { hovered = null; });
+  data.forEach((d) => {
+    d.hovered = false;
+    d.card.addEventListener('mouseenter', () => { d.hovered = true; });
+    d.card.addEventListener('mouseleave', () => { d.hovered = false; });
   });
+
+  const tick = (d) => {
+    if (galleryOpen || document.hidden || d.hovered || d.slides.length < 2) return;
+    show(d, d.index + 1);
+  };
+  const start = () => {
+    if (reduced || running) return;
+    running = true;
+    data.forEach((d, i) => {
+      d.startTimer = setTimeout(() => {
+        tick(d);
+        d.timer = setInterval(() => tick(d), STEP_MS);
+      }, STEP_MS + i * OFFSET_MS);
+    });
+  };
+  const stop = () => {
+    running = false;
+    data.forEach((d) => { clearTimeout(d.startTimer); clearInterval(d.timer); });
+  };
 
   // Only rotate while the section is on screen.
   const section = document.getElementById('activities');
@@ -143,7 +166,7 @@ export function initActivities() {
     els.title.innerHTML = `${d.icon}<span></span>`;
     els.title.querySelector('span').textContent = d.title;
     els.photo.textContent = slide.dataset.caption || '';
-    els.desc.textContent = d.desc;
+    els.desc.textContent = descOf(d, idx);
     els.count.textContent = `${idx + 1} / ${d.slides.length}`;
     els.tabs.forEach((tab, t) => tab.setAttribute('aria-selected', String(t === a)));
   };

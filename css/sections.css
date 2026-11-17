@@ -1,43 +1,3 @@
-/* Past Collaborators */
-.collaborators-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.collaborator-card {
-  padding: 15px 16px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.collaborator-card:hover {
-  border-color: var(--hover-border);
-  box-shadow: var(--shadow);
-}
-
-.collaborator-inst {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 2px;
-}
-
-.collaborator-name {
-  font-size: 0.8rem;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-
-.collaborator-note {
-  font-size: 0.8rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
 /* Talks: a vertical timeline of cards */
 .talk-list {
   --talk-year: 64px;
@@ -154,6 +114,30 @@
   color: var(--secondary);
 }
 
+/* The patent talk stands out in gold */
+.talk.is-gold .talk-dot {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.talk.is-gold .talk-kind {
+  color: var(--gold);
+}
+
+.talk.is-gold .talk-card {
+  border-color: var(--gold-line);
+  background: linear-gradient(120deg, var(--gold-soft), var(--surface) 60%);
+}
+
+.talk.is-gold:hover .talk-card {
+  border-color: var(--gold);
+}
+
+.talk.is-gold:hover .talk-dot {
+  background: var(--gold);
+  color: var(--surface);
+}
+
 @media (max-width: 640px) {
   .talk-list {
     --talk-year: 40px;
@@ -186,11 +170,15 @@ a.award-item {
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
+a.award-item {
+  cursor: pointer;
+}
+
 a.award-item:hover,
 a.award-item:focus-visible {
   border-color: var(--hover-border);
   box-shadow: var(--shadow);
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.025);
 }
 
 a.award-item:focus-visible {
@@ -235,10 +223,3 @@ a.award-item:focus-visible {
   letter-spacing: 0.02em;
 }
 
-.award-view {
-  margin-left: auto;
-  flex: none;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--accent);
-}

@@ -46,7 +46,6 @@
           <li><a href="#patents">Patents</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#collaborations">Collaborations</a></li>
           <li><a href="#awards">Awards</a></li>
           <li><a href="#sessions">Talks</a></li>
           <li><a href="#activities">Activities</a></li>
@@ -78,7 +77,7 @@
                 target="_blank">Samsung Research</a></span>
           </p>
           <div class="rail-interests">
-            <p class="rail-label">Research interests</p>
+            <p class="rail-label"><i class="bi bi-stars" aria-hidden="true"></i> Research interests</p>
             <ul class="rail-interest-list">
               <li>Human-Centered Interaction with Wearables</li>
               <li>Biosensing</li>
@@ -89,7 +88,7 @@
             </ul>
           </div>
           <div class="rail-icons">
-            <a class="rail-icon rail-icon-cv" href="data/CV_Nur_Nasrum.pdf" data-proof data-doc data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum" aria-label="Curriculum Vitae (PDF)" title="Curriculum Vitae"><i class="bi bi-file-earmark-person" aria-hidden="true"></i><span class="rail-icon-text">CV</span></a>
+            <a class="rail-icon rail-icon-cv" href="data/CV_Nur_Nasrum.pdf" data-proof data-doc data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum" aria-label="Curriculum Vitae (PDF)" title="Curriculum Vitae"><span class="rail-icon-text">CV</span></a>
             <a class="rail-icon" href="mailto:nn.nasrum@gmail.com" aria-label="Email" title="Email"><i class="bi bi-envelope" aria-hidden="true"></i></a>
             <a class="rail-icon" href="https://scholar.google.com/citations?user=Hhc5IX8AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="bi bi-mortarboard" aria-hidden="true"></i></a>
             <a class="rail-icon" href="https://github.com/nur-nasrum" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
@@ -210,7 +209,8 @@
           <section id="research">
             <h2>Research</h2>
             <ul class="research-list">
-              <li class="research-item">
+              <li class="research-item has-link">
+                <a class="card-link" href="https://repository.iutoic-dhaka.edu/items/2d90a902-d923-48e5-a1a3-7ccbf4b59c0e/full" target="_blank" rel="noopener" aria-label="Leveraging RLHF with Instruction Fine-Tuning: read the thesis in the IUT repository"></a>
                 <div class="research-body">
                   <div class="research-venue">IUTOIC-REPO · 2024</div>
                   <div class="research-title">Leveraging RLHF with Instruction Fine-Tuning for Improving LLM Responses in Bangla Conversations</div>
@@ -218,61 +218,58 @@
                   <p class="research-summary">Explored instruction fine-tuning and RLHF to adapt open-weight LLMs for mental-health counseling in Bangla, in collaboration with the psychiatry team at the National Institute of Mental Health (NIMH). Built an <strong>eight-dimension evaluation framework</strong> to benchmark fine-tuned Gemma and Mistral variants trained with Proximal Policy Optimization (PPO).</p>
                   <div class="research-footer">
                     <div class="research-tags"><span class="tag accent">RLHF</span><span class="tag accent">SFT</span><span class="tag">PPO</span><span class="tag">LLM Benchmark</span></div>
-                    <div class="research-links"><a class="research-link" href="https://repository.iutoic-dhaka.edu/items/2d90a902-d923-48e5-a1a3-7ccbf4b59c0e/full" target="_blank" rel="noopener">Link ↗</a></div>
                   </div>
                 </div>
-                <figure class="research-fig">
-                  <svg viewBox="0 0 260 150" role="img" aria-label="Flowchart: NIMH-guided Bangla datasets, then instruction fine-tuning, then RLHF with PPO, then an eight-dimension evaluation">
-                    <defs><marker id="fig-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
-                    <rect class="fig-box" x="40" y="8" width="180" height="24"/><text class="fig-text" x="130" y="24" text-anchor="middle">NIMH-guided Bangla data</text>
-                    <path class="fig-line" d="M130 32 V44" marker-end="url(#fig-head)"/>
-                    <rect class="fig-box" x="40" y="46" width="180" height="24"/><text class="fig-text" x="130" y="62" text-anchor="middle">Instruction tuning (SFT)</text>
-                    <path class="fig-line" d="M130 70 V82" marker-end="url(#fig-head)"/>
-                    <rect class="fig-box" x="40" y="84" width="180" height="24"/><text class="fig-text" x="130" y="100" text-anchor="middle">RLHF (PPO)</text>
-                    <path class="fig-line" d="M130 108 V120" marker-end="url(#fig-head)"/>
-                    <rect class="fig-box accent" x="40" y="122" width="180" height="24"/><text class="fig-text" x="130" y="138" text-anchor="middle">8-dimension evaluation</text>
-                  </svg>
+                <figure class="research-fig is-image">
+                  <a class="research-fig-link" href="assets/research/thesis-methodology.png" data-proof data-type="image" data-title="Thesis methodology: data collection, preprocessing, fine-tuning and RLHF pipeline" aria-label="Enlarge the thesis methodology diagram">
+                    <img src="assets/research/thesis-methodology.png" width="1450" height="729" alt="Thesis methodology: NIMH audio data collection, ASR and preprocessing into instruction-tuned data, model fine-tuning with an evaluation framework, and an RLHF pipeline evaluated with a reward model" loading="lazy" draggable="false">
+                  </a>
                 </figure>
               </li>
               <li class="research-item">
                 <div class="research-body">
                   <div class="research-venue">Samsung R&amp;D Institute Bangladesh · 2025</div>
-                  <div class="research-title">Fluid Intake Estimation via Dual-Channel Sensing</div>
-                  <p class="research-summary">Proposed an intake-tracking framework that pairs an in-ear bone-conduction acoustic sensor with an IMU to capture internal swallow vibrations and macro-motion artifacts at once. Designed a <strong>multi-modal feature fusion pipeline</strong> joining frequency-domain acoustic signals with kinematic data, and a supervised learning algorithm to predict fluid intake.</p>
+                  <div class="research-title">Self-Supervised Multi-Modal Fluid Intake Estimation</div>
+                  <p class="research-summary">An annotation-efficient wearable system that detects fluid intake and estimates volume by combining in-ear bone-conduction acoustics with head and jaw kinematics. A dual-stream encoder, EfficientNet-Lite on Log-Mel spectrograms and a temporal convolutional network on 6-axis IMU, is <strong>pre-trained on unlabelled daily recordings with a symmetric InfoNCE objective</strong> that aligns the two modalities. The frozen encoders then feed a light MLP head, fine-tuned on a small 15-participant lab set for swallow detection, viscosity classification and volume regression.</p>
                   <div class="research-footer">
-                    <div class="research-tags"><span class="tag accent">Sensor Fusion</span><span class="tag accent">Feature Extraction</span><span class="tag">Time/Frequency Domain Analysis</span><span class="tag">Supervised Learning</span></div>
+                    <div class="research-tags"><span class="tag accent">Self-Supervised Learning</span><span class="tag accent">Sensor Fusion</span><span class="tag">Contrastive Learning</span><span class="tag">PyTorch</span><span class="tag">TFLite</span></div>
                   </div>
                 </div>
                 <figure class="research-fig">
-                  <svg viewBox="0 0 260 150" role="img" aria-label="Flowchart: in-ear acoustic and IMU signals feed a feature fusion stage that yields a fluid intake estimate">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Dual-stream pipeline: bone-conduction Log-Mel spectrograms into EfficientNet-Lite and 6-axis IMU into a TCN, aligned with InfoNCE, then an MLP head for swallow, viscosity and volume">
                     <defs><marker id="fig-head-fluid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
-                    <rect class="fig-box" x="14" y="14" width="112" height="28"/><text class="fig-text" x="70" y="32" text-anchor="middle">In-ear acoustic</text>
-                    <rect class="fig-box" x="134" y="14" width="112" height="28"/><text class="fig-text" x="190" y="32" text-anchor="middle">IMU</text>
-                    <path class="fig-line" d="M70 42 V54 H130 V62" marker-end="url(#fig-head-fluid)"/><path class="fig-line" d="M190 42 V54 H130"/>
-                    <rect class="fig-box" x="40" y="64" width="180" height="28"/><text class="fig-text" x="130" y="82" text-anchor="middle">Feature fusion</text>
-                    <path class="fig-line" d="M130 92 V104" marker-end="url(#fig-head-fluid)"/>
-                    <rect class="fig-box accent" x="40" y="106" width="180" height="28"/><text class="fig-text" x="130" y="124" text-anchor="middle">Fluid intake estimate</text>
+                    <rect class="fig-box" x="14" y="8" width="112" height="24"/><text class="fig-text" x="70" y="24" text-anchor="middle">Bone-cond. Log-Mel</text>
+                    <rect class="fig-box" x="134" y="8" width="112" height="24"/><text class="fig-text" x="190" y="24" text-anchor="middle">6-axis IMU</text>
+                    <path class="fig-line" d="M70 32 V42" marker-end="url(#fig-head-fluid)"/><path class="fig-line" d="M190 32 V42" marker-end="url(#fig-head-fluid)"/>
+                    <rect class="fig-box" x="14" y="44" width="112" height="24"/><text class="fig-text" x="70" y="60" text-anchor="middle">EfficientNet-Lite</text>
+                    <rect class="fig-box" x="134" y="44" width="112" height="24"/><text class="fig-text" x="190" y="60" text-anchor="middle">TCN</text>
+                    <path class="fig-line" d="M70 68 V74 H130 V80" marker-end="url(#fig-head-fluid)"/><path class="fig-line" d="M190 68 V74 H130"/>
+                    <rect class="fig-box gold" x="40" y="82" width="180" height="24"/><text class="fig-text" x="130" y="98" text-anchor="middle">InfoNCE on unlabelled data</text>
+                    <path class="fig-line" d="M130 106 V116" marker-end="url(#fig-head-fluid)"/>
+                    <rect class="fig-box accent" x="40" y="118" width="180" height="24"/><text class="fig-text" x="130" y="134" text-anchor="middle">MLP: swallow · viscosity · volume</text>
                   </svg>
                 </figure>
               </li>
               <li class="research-item">
                 <div class="research-body">
                   <div class="research-venue">Samsung R&amp;D Institute Bangladesh · 2024</div>
-                  <div class="research-title">Unintended Screen Wake Reduction in Smart Watches</div>
-                  <p class="research-summary">Found that accelerometer and gyroscope raise-to-wake detection caused frequent false wakes, a notable source of battery drain. Built a <strong>BLE-ranging calibration scheme</strong> that locates the user's face and fuses it with gyroscope orientation, waking the screen only when the watch is confirmed to be facing the user.</p>
+                  <div class="research-title">Raise-to-Wake Gesture Optimization for Smartwatches</div>
+                  <p class="research-summary">Raise-to-wake detection from the accelerometer and gyroscope alone fires on many arm movements that are not glances, a notable source of battery drain. Built a <strong>BLE-ranging geometric calibration</strong> that uses angle of arrival to locate the user's face relative to the watch, and fused it with gyroscope orientation so the screen wakes only when the watch is actually facing the user.</p>
                   <div class="research-footer">
-                    <div class="research-tags"><span class="tag accent">Gyroscope Sensing</span><span class="tag accent">Geometric Calibration</span><span class="tag">Angle of Arrival</span><span class="tag">BLE Ranging</span></div>
+                    <div class="research-tags"><span class="tag accent">Gesture Recognition</span><span class="tag accent">Geometric Calibration</span><span class="tag">Angle of Arrival</span><span class="tag">BLE Ranging</span><span class="tag">Sensor Fusion</span></div>
                   </div>
                 </div>
                 <figure class="research-fig">
-                  <svg viewBox="0 0 260 150" role="img" aria-label="Flowchart: BLE ranging and gyroscope orientation feed a facing-user check that decides the screen wake">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="BLE ranging feeds a geometric calibration of the face position, which is fused with gyroscope orientation in a facing-user check that decides the screen wake">
                     <defs><marker id="fig-head-wake" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
-                    <rect class="fig-box" x="14" y="14" width="112" height="28"/><text class="fig-text" x="70" y="32" text-anchor="middle">BLE ranging</text>
-                    <rect class="fig-box" x="134" y="14" width="112" height="28"/><text class="fig-text" x="190" y="32" text-anchor="middle">Gyroscope</text>
-                    <path class="fig-line" d="M70 42 V54 H130 V62" marker-end="url(#fig-head-wake)"/><path class="fig-line" d="M190 42 V54 H130"/>
-                    <rect class="fig-box" x="40" y="64" width="180" height="28"/><text class="fig-text" x="130" y="82" text-anchor="middle">Facing-user check</text>
-                    <path class="fig-line" d="M130 92 V104" marker-end="url(#fig-head-wake)"/>
-                    <rect class="fig-box accent" x="40" y="106" width="180" height="28"/><text class="fig-text" x="130" y="124" text-anchor="middle">Screen wake</text>
+                    <rect class="fig-box" x="14" y="8" width="112" height="24"/><text class="fig-text" x="70" y="24" text-anchor="middle">BLE ranging (AoA)</text>
+                    <rect class="fig-box" x="160" y="8" width="86" height="24"/><text class="fig-text" x="203" y="24" text-anchor="middle">Gyroscope</text>
+                    <path class="fig-line" d="M70 32 V42" marker-end="url(#fig-head-wake)"/>
+                    <rect class="fig-box gold" x="14" y="44" width="134" height="24"/><text class="fig-text" x="81" y="60" text-anchor="middle">Geometric calibration</text>
+                    <path class="fig-line" d="M81 68 V74 H130 V80" marker-end="url(#fig-head-wake)"/><path class="fig-line" d="M203 32 V74 H130"/>
+                    <rect class="fig-box" x="40" y="82" width="180" height="24"/><text class="fig-text" x="130" y="98" text-anchor="middle">Facing-user check</text>
+                    <path class="fig-line" d="M130 106 V116" marker-end="url(#fig-head-wake)"/>
+                    <rect class="fig-box accent" x="40" y="118" width="180" height="24"/><text class="fig-text" x="130" y="134" text-anchor="middle">Screen wake</text>
                   </svg>
                 </figure>
               </li>
@@ -309,14 +306,35 @@
           <section id="projects">
             <h2>Projects</h2>
             <ul class="research-list">
-              <li class="research-item">
+              <li class="research-item has-link">
+                <a class="card-link" href="https://www.samsung.com/us/watches/galaxy-watch9/" target="_blank" rel="noopener" aria-label="One UI 9 Watch: Galaxy Watch9 product page"></a>
                 <div class="research-body">
-                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · One UI 8 Watch</div>
+                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · One UI 9 Watch · 2026</div>
+                  <div class="research-title">One UI 9 Watch: Low Power System Services</div>
+                  <p class="research-summary">Low-power system services for <strong>Galaxy Watch9</strong> with One UI 9 Watch, built to keep the watch useful while the main processor stays asleep.</p>
+                  <div class="research-footer">
+                    <div class="research-tags"><span class="tag accent">Low-power Systems</span><span class="tag accent">Embedded C/C++</span><span class="tag">Perfetto</span><span class="tag">Wear OS</span></div>
+                  </div>
+                </div>
+                <figure class="research-fig">
+                  <svg viewBox="0 0 260 150" role="img" aria-label="Watch with a dimmed always-on face drawn by a low-power MCU while the main processor sleeps">
+                    <defs><marker id="fig-head-lp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+                    <circle class="fig-box" cx="72" cy="75" r="58"/>
+                    <text class="fig-label fig-clock-dim" x="72" y="82" text-anchor="middle">10:08</text>
+                    <rect class="fig-box fig-sleep" x="156" y="22" width="92" height="34"/><text class="fig-text" x="202" y="38" text-anchor="middle">Main CPU</text><text class="fig-label" x="202" y="50" text-anchor="middle">asleep</text>
+                    <rect class="fig-box accent" x="156" y="94" width="92" height="34"/><text class="fig-text" x="202" y="110" text-anchor="middle">Low-power MCU</text><text class="fig-label" x="202" y="122" text-anchor="middle">draws AoD</text>
+                    <path class="fig-line" d="M156 111 H134" marker-end="url(#fig-head-lp)"/>
+                  </svg>
+                </figure>
+              </li>
+              <li class="research-item has-link">
+                <a class="card-link" href="https://www.samsung.com/us/watches/galaxy-watch8/" target="_blank" rel="noopener" aria-label="One UI 8 Watch: Galaxy Watch8 product page"></a>
+                <div class="research-body">
+                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · One UI 8 Watch · 2025</div>
                   <div class="research-title">One UI 8 Watch: Now Bar and Ongoing Activity System Services</div>
                   <p class="research-summary">System services behind the Now Bar and Ongoing Activities, shipped worldwide on <strong>Galaxy Watch8</strong> with One UI 8 Watch.</p>
                   <div class="research-footer">
                     <div class="research-tags"><span class="tag accent">Wear OS</span><span class="tag accent">System Services</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span></div>
-                    <div class="research-links"><a class="research-link" href="https://www.samsung.com/us/watches/galaxy-watch8/" target="_blank" rel="noopener">Galaxy Watch8 ↗</a></div>
                   </div>
                 </div>
                 <figure class="research-fig">
@@ -331,35 +349,14 @@
                   </svg>
                 </figure>
               </li>
-              <li class="research-item">
+              <li class="research-item has-link">
+                <a class="card-link" href="https://github.com/nur-nasrum/Symbolic-App" target="_blank" rel="noopener" aria-label="Symbolic: source code on GitHub"></a>
                 <div class="research-body">
-                  <div class="research-venue">Samsung R&amp;D Institute Bangladesh · One UI 9 Watch</div>
-                  <div class="research-title">One UI 9 Watch: Low Power System Services</div>
-                  <p class="research-summary">Low-power system services for <strong>Galaxy Watch9</strong> with One UI 9 Watch, built to keep the watch useful while the main processor stays asleep.</p>
-                  <div class="research-footer">
-                    <div class="research-tags"><span class="tag accent">Low-power Systems</span><span class="tag accent">Embedded C/C++</span><span class="tag">Perfetto</span><span class="tag">Wear OS</span></div>
-                    <div class="research-links"><a class="research-link" href="https://www.samsung.com/us/watches/galaxy-watch9/" target="_blank" rel="noopener">Galaxy Watch9 ↗</a></div>
-                  </div>
-                </div>
-                <figure class="research-fig">
-                  <svg viewBox="0 0 260 150" role="img" aria-label="Watch with a dimmed always-on face drawn by a low-power MCU while the main processor sleeps">
-                    <defs><marker id="fig-head-lp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
-                    <circle class="fig-box" cx="72" cy="75" r="58"/>
-                    <text class="fig-label fig-clock-dim" x="72" y="82" text-anchor="middle">10:08</text>
-                    <rect class="fig-box fig-sleep" x="156" y="22" width="92" height="34"/><text class="fig-text" x="202" y="38" text-anchor="middle">Main CPU</text><text class="fig-label" x="202" y="50" text-anchor="middle">asleep</text>
-                    <rect class="fig-box accent" x="156" y="94" width="92" height="34"/><text class="fig-text" x="202" y="110" text-anchor="middle">Low-power MCU</text><text class="fig-label" x="202" y="122" text-anchor="middle">draws AoD</text>
-                    <path class="fig-line" d="M156 111 H134" marker-end="url(#fig-head-lp)"/>
-                  </svg>
-                </figure>
-              </li>
-              <li class="research-item">
-                <div class="research-body">
-                  <div class="research-venue">Open source · Java</div>
+                  <div class="research-venue">Open source · Java · 2022</div>
                   <div class="research-title">Symbolic</div>
                   <p class="research-summary">A mobile app that turns handwritten mathematics into shareable Unicode text. Classification models recognize the letters, digits and symbols in each stroke, so an equation can be <strong>drawn instead of typed</strong>.</p>
                   <div class="research-footer">
                     <div class="research-tags"><span class="tag accent">Java</span><span class="tag accent">Handwriting Recognition</span><span class="tag">Classification</span><span class="tag">Mobile</span></div>
-                    <div class="research-links"><a class="research-link" href="https://github.com/nur-nasrum/Symbolic-App" target="_blank" rel="noopener">Code ↗</a></div>
                   </div>
                 </div>
                 <figure class="research-fig">
@@ -375,14 +372,14 @@
                   </svg>
                 </figure>
               </li>
-              <li class="research-item">
+              <li class="research-item has-link">
+                <a class="card-link" href="https://github.com/nur-nasrum/DSA-Automator" target="_blank" rel="noopener" aria-label="DSA-Automator: source code on GitHub"></a>
                 <div class="research-body">
-                  <div class="research-venue">Open source · Java</div>
+                  <div class="research-venue">Open source · Java · 2022</div>
                   <div class="research-title">DSA-Automator</div>
                   <p class="research-summary">A playground for data structures and algorithms: <strong>paint a structure on an artboard</strong>, then run tree, graph and math algorithms on it and watch each step unfold.</p>
                   <div class="research-footer">
                     <div class="research-tags"><span class="tag accent">Java</span><span class="tag accent">Algorithms</span><span class="tag">Visualization</span><span class="tag">Maven</span></div>
-                    <div class="research-links"><a class="research-link" href="https://github.com/nur-nasrum/DSA-Automator" target="_blank" rel="noopener">Code ↗</a></div>
                   </div>
                 </div>
                 <figure class="research-fig">
@@ -400,14 +397,14 @@
                   </svg>
                 </figure>
               </li>
-              <li class="research-item">
+              <li class="research-item has-link">
+                <a class="card-link" href="https://github.com/nur-nasrum/VisioLab" target="_blank" rel="noopener" aria-label="VisioLab: source code on GitHub"></a>
                 <div class="research-body">
-                  <div class="research-venue">Open source · C++</div>
+                  <div class="research-venue">Open source · C++ · 2021</div>
                   <div class="research-title">VisioLab</div>
                   <p class="research-summary">Educational software that shows basic data structures at work inside real problems: <strong>browser history on two stacks</strong>, Huffman coding with a heap, a café scheduler on two queues and a hash table with linear probing.</p>
                   <div class="research-footer">
                     <div class="research-tags"><span class="tag accent">C++</span><span class="tag accent">Data Structures</span><span class="tag">Education</span><span class="tag">Visualization</span></div>
-                    <div class="research-links"><a class="research-link" href="https://raw.githubusercontent.com/nur-nasrum/VisioLab/master/Demo/Stack.gif" data-proof data-type="image" data-title="VisioLab: browser history on two stacks">Demo ↗</a><a class="research-link" href="https://github.com/nur-nasrum/VisioLab" target="_blank" rel="noopener">Code ↗</a></div>
                   </div>
                 </div>
                 <figure class="research-fig">
@@ -430,34 +427,18 @@
             </ul>
           </section>
 
-          <!-- Past Research Collaborations -->
-          <section id="collaborations">
-            <h2>Past Research Collaborations</h2>
-            <div class="collaborators-grid">
-              <div class="collaborator-card">
-                <div class="collaborator-inst">National Institute of Mental Health (NIMH), Bangladesh</div>
-                <div class="collaborator-name"><a href="https://nimh.gov.bd/doctorList.php?department=7" target="_blank">NIMH Research Team</a></div>
-                <div class="collaborator-note">Collaborated with NIMH psychiatrists and therapists to convert their proprietary counseling techniques into structured datasets for Bangla.</div>
-              </div>
-            </div>
-          </section>
-
-
           <!-- Awards -->
           <section id="awards">
             <h2>Awards</h2>
             <ul class="award-list">
               <li><div class="award-item"><i class="bi bi-trophy award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Intellect of the Quarter</span><span class="award-meta">Samsung Research · 2026</span></span></div></li>
-              <li><a class="award-item has-proof" href="proofs/samsung-innovation-excellence-certification.pdf" data-proof data-type="pdf" data-title="Excellence in Innovation, Q4 2025"><i class="bi bi-award award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Excellence in Innovation, Q4 2025</span><span class="award-meta">Samsung Research · 2025</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
-              <li><a class="award-item has-proof" href="proofs/samsung-dev-excellence-certification.pdf" data-proof data-type="pdf" data-title="Excellence in Development, Q3 2025"><i class="bi bi-award award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Excellence in Development, Q3 2025</span><span class="award-meta">Samsung Research · 2025</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
-              <li><div class="award-item"><i class="bi bi-lightbulb award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">SRBD AI PoC Champion</span><span class="award-meta">Samsung R&amp;D Institute Bangladesh · 2025</span></span></div></li>
-              <li><a class="award-item has-proof" href="proofs/samsung-professional-certification.pdf" data-proof data-type="pdf" data-title="Samsung Professional Certification"><i class="bi bi-patch-check award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Samsung Professional Certification</span><span class="award-meta">Samsung Electronics · 2024</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
+              <li><a class="award-item has-proof" href="proofs/samsung-innovation-excellence-certification.pdf" data-proof data-type="pdf" data-title="Excellence in Innovation, Q4 2025"><i class="bi bi-award award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Excellence in Innovation, Q4 2025</span><span class="award-meta">Samsung Research · 2025</span></span></a></li>
+              <li><a class="award-item has-proof" href="proofs/samsung-dev-excellence-certification.pdf" data-proof data-type="pdf" data-title="Excellence in Development, Q3 2025"><i class="bi bi-award award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Excellence in Development, Q3 2025</span><span class="award-meta">Samsung Research · 2025</span></span></a></li>
+              <li><a class="award-item has-proof" href="assets/activities/events/samsung_ai_poc.jpg" data-proof data-type="image" data-title="SRBD AI PoC Champion"><i class="bi bi-lightbulb award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">SRBD AI PoC Champion</span><span class="award-meta">Samsung R&amp;D Institute Bangladesh · 2025</span></span></a></li>
+              <li><a class="award-item has-proof" href="proofs/samsung-professional-certification.pdf" data-proof data-type="pdf" data-title="Samsung Professional Certification"><i class="bi bi-patch-check award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Samsung Professional Certification</span><span class="award-meta">Samsung Electronics · 2024</span></span></a></li>
               <li><div class="award-item"><i class="bi bi-patch-check award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Samsung Advanced Certification</span><span class="award-meta">Samsung Electronics · 2023</span></span></div></li>
-              <li><a class="award-item has-proof" href="proofs/icpc-finalist-asia-west.png" data-proof data-type="image" data-title="ACM ICPC Asia West Continent Finalist"><i class="bi bi-globe2 award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">ACM ICPC Asia West Continent Finalist</span><span class="award-meta">Top 50 of 80 teams · 2024</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
-              <li><a class="award-item has-proof" href="proofs/2024-ICPC Asia Dhaka RC-Nur Nasrum-PLACE.pdf" data-proof data-type="pdf" data-title="ACM ICPC Dhaka Regional, Honorable Mention"><i class="bi bi-flag award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">ACM ICPC Dhaka Regional, Honorable Mention</span><span class="award-meta">Top 20 of 225 teams · 2023</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
-              <li><a class="award-item has-proof" href="proofs/leetcode-knight.png" data-proof data-type="image" data-title="LeetCode Knight"><i class="bi bi-shield-check award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">LeetCode Knight</span><span class="award-meta">Top 3% globally · 2023</span></span><span class="award-view" aria-hidden="true">View ↗</span></a></li>
-              <li><div class="award-item"><i class="bi bi-code-slash award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Google Code Jam</span><span class="award-meta">Top 20%, qualification round · 2022</span></span></div></li>
-              <li><div class="award-item"><i class="bi bi-mortarboard award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">Government Scholarships</span><span class="award-meta">SSC 2017–19 and HSC 2020–24, Bangladesh</span></span></div></li>
+              <li><a class="award-item has-proof" href="proofs/icpc-finalist-asia-west.png" data-proof data-type="image" data-title="ACM ICPC Asia West Continent Finalist"><i class="bi bi-globe2 award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">ACM ICPC Asia West Continent Finalist</span><span class="award-meta">Top 50 of 80 teams · 2024</span></span></a></li>
+              <li><a class="award-item has-proof" href="proofs/2024-ICPC Asia Dhaka RC-Nur Nasrum-PLACE.pdf" data-proof data-type="pdf" data-title="ACM ICPC Dhaka Regional, Honorable Mention"><i class="bi bi-flag award-icon" aria-hidden="true"></i><span class="award-text"><span class="award-title">ACM ICPC Dhaka Regional, Honorable Mention</span><span class="award-meta">Top 20 of 225 teams · 2023</span></span></a></li>
             </ul>
           </section>
 
@@ -465,7 +446,7 @@
           <section id="sessions">
             <h2>Talks</h2>
             <ol class="talk-list">
-              <li class="talk">
+              <li class="talk is-gold">
                 <span class="talk-year">2026</span>
                 <span class="talk-dot" aria-hidden="true"><i class="bi bi-mic"></i></span>
                 <div class="talk-card">
@@ -501,48 +482,48 @@
             <div class="activity-grid">
               <article class="activity-card" data-activity="events">
                 <button class="activity-media" type="button" aria-label="Open the Live Events gallery">
-                  <img class="activity-slide is-active" src="assets/activities/events/icpc.jpg" alt="ICPC Asia West Continent Final, with my team" data-caption="ICPC Asia West Continent Final, with my team" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/events/samsung_ai_poc.jpg" alt="Winners of the SRBD AI PoC Exhibition" data-caption="Winners of the SRBD AI PoC Exhibition" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide is-active" src="assets/activities/events/icpc.jpg" data-desc="With my team at the ICPC Asia West Continent Final, after an Honorable Mention at the Dhaka Regional earned us a place among the region's finalists." alt="ICPC Asia West Continent Final, with my team" data-caption="ICPC Asia West Continent Final, with my team" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/events/samsung_ai_poc.jpg" style="--focus: 86% 74%" data-zoom data-desc="Our team won the SRBD AI PoC Exhibition with &quot;PLM Issue Analysis&quot;. I am at the bottom right, thumbs up." alt="Winners of the SRBD AI PoC Exhibition" data-caption="Winners of the SRBD AI PoC Exhibition" loading="lazy" decoding="async" draggable="false">
                   <span class="activity-count" aria-hidden="true">1 / 2</span>
                   <span class="activity-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
                 </button>
                 <div class="activity-body">
-                  <h3 class="activity-title"><svg class="act-icon act-stage" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 h8 v4.5 a4 4 0 0 1 -8 0 z"/><path d="M8 5.5 H5.5 a2.5 2.5 0 0 0 2.6 3.6 M16 5.5 h2.5 a2.5 2.5 0 0 1 -2.6 3.6"/><path d="M12 12.5 V16 M9 19.5 h6 M10 16 h4 v3.5 h-4 z"/><path class="stage-spark s1" d="M19.5 14.5 l0.6 1.4 1.4 0.6 -1.4 0.6 -0.6 1.4 -0.6 -1.4 -1.4 -0.6 1.4 -0.6 z"/><path class="stage-spark s2" d="M4.2 13.6 l0.4 1 1 0.4 -1 0.4 -0.4 1 -0.4 -1 -1 -0.4 1 -0.4 z"/></svg><span>Live Events</span></h3>
-                  <p class="activity-desc">Building and competing in the room: the ICPC Asia West Continent Final with my team, and the SRBD AI PoC Exhibition, where our team won first place.</p>
+                  <h3 class="activity-title"><i class="bi bi-trophy act-icon" aria-hidden="true"></i><span>Live Events</span></h3>
+                  <p class="activity-desc">With my team at the ICPC Asia West Continent Final, after an Honorable Mention at the Dhaka Regional earned us a place among the region's finalists.</p>
                 </div>
               </article>
               <article class="activity-card" data-activity="marathon">
                 <button class="activity-media" type="button" aria-label="Open the Marathon gallery">
-                  <img class="activity-slide is-active" src="assets/activities/marathon/first_running_event.jpg" alt="Finisher, Dhaka International Marathon 2025" data-caption="Finisher, Dhaka International Marathon 2025" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/marathon/half_marathon1.jpg" alt="Half marathon" data-caption="Half marathon" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/marathon/half_marathon2.jpg" alt="Half marathon" data-caption="Half marathon" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide is-active" src="assets/activities/marathon/first_running_event.jpg" data-desc="My first race: finishing the Dhaka International Marathon 2025. Running is how I reset, and it gives me plenty of my own wearable data to study." alt="Finisher, Dhaka International Marathon 2025" data-caption="Finisher, Dhaka International Marathon 2025" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/marathon/half_marathon1.jpg" data-desc="Moving up to the half marathon distance." alt="Half marathon" data-caption="Half marathon" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/marathon/half_marathon2.jpg" data-desc="Another half marathon, and another chance to compare how I felt with what my watch recorded." alt="Half marathon" data-caption="Half marathon" loading="lazy" decoding="async" draggable="false">
                   <span class="activity-count" aria-hidden="true">1 / 3</span>
                   <span class="activity-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
                 </button>
                 <div class="activity-body">
-                  <h3 class="activity-title"><svg class="act-icon act-run" viewBox="0 0 24 24" aria-hidden="true"><g class="run-body"><circle cx="14" cy="4.2" r="2"/><path d="M13.2 7.2 L11 13"/><g class="run-arm-a"><path d="M12.6 8.6 L9 10.6"/></g><g class="run-arm-b"><path d="M12.6 8.6 L16 10.4"/></g><g class="run-leg-a"><path d="M11 13 L8.4 17.2 L5.6 18"/></g><g class="run-leg-b"><path d="M11 13 L13.6 16.8 L13 20.6"/></g></g></svg><span>Marathon</span></h3>
-                  <p class="activity-desc">Running keeps me consistent, and gives me plenty of my own wearable data to study. I started with the Dhaka International Marathon 2025 and have since run half marathons.</p>
+                  <h3 class="activity-title"><i class="bi bi-person-walking act-icon" aria-hidden="true"></i><span>Marathon</span></h3>
+                  <p class="activity-desc">My first race: finishing the Dhaka International Marathon 2025. Running is how I reset, and it gives me plenty of my own wearable data to study.</p>
                 </div>
               </article>
               <article class="activity-card" data-activity="photography">
                 <button class="activity-media" type="button" aria-label="Open the Photography gallery">
-                  <img class="activity-slide is-active" src="assets/activities/photography/photo-01.jpg" alt="Brick arches over misty water at dusk" data-caption="Brick arches over misty water at dusk" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-02.jpg" alt="Sunset over a playing field" data-caption="Sunset over a playing field" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-03.jpg" alt="Red-brick building and pine under a clear sky" data-caption="Red-brick building and pine under a clear sky" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-04.jpg" alt="Golden hour on a boat" data-caption="Golden hour on a boat" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-05.jpg" alt="Sun breaking through the trees" data-caption="Sun breaking through the trees" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-06.jpg" alt="Trees along a red cliff face" data-caption="Trees along a red cliff face" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-07.jpg" alt="A brick column and a curving wall" data-caption="A brick column and a curving wall" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-08.jpg" alt="Looking up through an atrium" data-caption="Looking up through an atrium" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-09.jpg" alt="An infinity pool above the trees and the sea" data-caption="An infinity pool above the trees and the sea" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-10.jpg" alt="Clouds over the beach" data-caption="Clouds over the beach" loading="lazy" decoding="async" draggable="false">
-                  <img class="activity-slide" src="assets/activities/photography/photo-11.jpg" alt="Patterns in wet sand" data-caption="Patterns in wet sand" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide is-active" src="assets/activities/photography/photo-01.jpg" data-desc="Brick arches and mist over the water at dusk." alt="Brick arches over misty water at dusk" data-caption="Brick arches over misty water at dusk" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-02.jpg" data-desc="Last light over a playing field: silhouettes and a sky doing most of the work." alt="Sunset over a playing field" data-caption="Sunset over a playing field" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-03.jpg" data-desc="Red brick and a tall pine against a clear sky, with the lines leading upward." alt="Red-brick building and pine under a clear sky" data-caption="Red-brick building and pine under a clear sky" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-04.jpg" data-desc="Golden hour from a boat." alt="Golden hour on a boat" data-caption="Golden hour on a boat" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-05.jpg" data-desc="Sun breaking through the trees, shot straight into the light." alt="Sun breaking through the trees" data-caption="Sun breaking through the trees" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-06.jpg" data-desc="Trees clinging to a red cliff face." alt="Trees along a red cliff face" data-caption="Trees along a red cliff face" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-07.jpg" data-desc="A brick column and a curving wall." alt="A brick column and a curving wall" data-caption="A brick column and a curving wall" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-08.jpg" data-desc="Looking straight up through an atrium; symmetry from an unusual angle." alt="Looking up through an atrium" data-caption="Looking up through an atrium" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-09.jpg" data-desc="An infinity pool that seems to run into the trees and the sea." alt="An infinity pool above the trees and the sea" data-caption="An infinity pool above the trees and the sea" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-10.jpg" data-desc="Clouds stacking up over an empty beach." alt="Clouds over the beach" data-caption="Clouds over the beach" loading="lazy" decoding="async" draggable="false">
+                  <img class="activity-slide" src="assets/activities/photography/photo-11.jpg" data-desc="Patterns left in wet sand." alt="Patterns in wet sand" data-caption="Patterns in wet sand" loading="lazy" decoding="async" draggable="false">
                   <span class="activity-count" aria-hidden="true">1 / 11</span>
                   <span class="activity-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
                 </button>
                 <div class="activity-body">
-                  <h3 class="activity-title"><svg class="act-icon act-cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5 h3.2 l1.6-2.2 h7.4 l1.6 2.2 h3.2 v10 h-17 z"/><circle class="cam-lens" cx="12" cy="13.3" r="3.4"/><path class="cam-blade" d="M12 9.9 V13.3 M12 13.3 L15 15"/><circle class="cam-flash" cx="18" cy="10.6" r="0.9"/></svg><span>Photography</span></h3>
-                  <p class="activity-desc">I photograph light, architecture and open landscapes, mostly on my phone, around campus and on my travels.</p>
+                  <h3 class="activity-title"><i class="bi bi-camera act-icon" aria-hidden="true"></i><span>Photography</span></h3>
+                  <p class="activity-desc">Brick arches and mist over the water at dusk.</p>
                 </div>
               </article>
             </div>
@@ -570,22 +551,22 @@
         </div>
         <canvas class="aod-wave" aria-hidden="true"></canvas>
         <ul class="aod-primary">
-          <li class="aod-hl gold" tabindex="0" data-energy="1"><span class="aod-value">A1</span><span class="aod-label">Highest-graded Samsung patent, filing worldwide</span></li>
-          <li class="aod-hl gold" tabindex="0" data-energy="1"><span class="aod-value">−4 s</span><span class="aod-label">Cut from average wearable boot time</span></li>
-          <li class="aod-hl gold" tabindex="0" data-energy="1"><span class="aod-value">Top 20</span><span class="aod-label">ICPC Honorable Mention, Dhaka Regional, of 225 teams</span></li>
+          <li class="aod-hl gold" tabindex="0" role="link" data-energy="1" data-target="#patents"><span class="aod-value">A1</span><span class="aod-label">Highest-graded Samsung patent, filing worldwide</span></li>
+          <li class="aod-hl gold" tabindex="0" role="link" data-energy="0.85" data-target="#patents"><span class="aod-value">−4 s</span><span class="aod-label">Cut from average wearable boot time</span></li>
+          <li class="aod-hl gold" tabindex="0" role="link" data-energy="0.7" data-target="#awards"><span class="aod-value">Top 20</span><span class="aod-label">ICPC Honorable Mention, Dhaka Regional, of 225 teams</span></li>
         </ul>
         <ul class="aod-secondary">
-          <li class="aod-hl blue" tabindex="0" data-energy="0.5"><span class="aod-value">2</span><span class="aod-label">Galaxy Watch generations shipped worldwide</span></li>
-          <li class="aod-hl blue" tabindex="0" data-energy="0.5"><span class="aod-value">4</span><span class="aod-label">Samsung awards in 2025–26</span></li>
-          <li class="aod-hl blue" tabindex="0" data-energy="0.5"><span class="aod-value">3</span><span class="aod-label">R&amp;D research projects at Samsung</span></li>
-          <li class="aod-hl blue" tabindex="0" data-energy="0.5"><span class="aod-value">Finalist</span><span class="aod-label">ICPC Asia West Continent Final</span></li>
+          <li class="aod-hl blue" tabindex="0" role="link" data-energy="0.55" data-target="#projects"><span class="aod-value">2</span><span class="aod-label">Galaxy Watch generations shipped worldwide</span></li>
+          <li class="aod-hl blue" tabindex="0" role="link" data-energy="0.45" data-target="#awards"><span class="aod-value">4</span><span class="aod-label">Samsung awards in 2025–26</span></li>
+          <li class="aod-hl blue" tabindex="0" role="link" data-energy="0.38" data-target="#research"><span class="aod-value">3</span><span class="aod-label">R&amp;D research projects at Samsung</span></li>
+          <li class="aod-hl blue" tabindex="0" role="link" data-energy="0.3" data-target="#awards"><span class="aod-value">Finalist</span><span class="aod-label">ICPC Asia West Continent Final</span></li>
         </ul>
         <div class="aod-actions">
           <a class="aod-btn" href="mailto:nn.nasrum@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> Email</a>
           <a class="aod-btn" href="data/CV_Nur_Nasrum.pdf" data-proof data-doc data-type="pdf" data-title="Curriculum Vitae · Nur Nasrum"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> CV</a>
           <button class="aod-btn aod-exit" type="button"><i class="bi bi-brightness-high" aria-hidden="true"></i> Full site</button>
         </div>
-        <p class="aod-hint">Hover a highlight · Tap anywhere or press Esc to wake</p>
+        <p class="aod-hint">Hover a highlight · Click it to jump there · Esc to wake</p>
       </div>
     </div>
 

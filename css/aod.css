@@ -1,4 +1,5 @@
-/* Low power mode: an always-on-display style overview, dark in both themes */
+/* Low power mode: an always-on-display style overview. Follows the site theme:
+   paper-light from the light site, true black from the dark site. */
 .aod-open {
   overflow: hidden;
 }
@@ -12,10 +13,37 @@
   justify-content: center;
   padding: 24px;
   overflow-y: auto;
-  background: #000;
-  color: #c9d1d9;
+  --aod-bg: var(--bg);
+  --aod-text: var(--text);
+  --aod-muted: var(--muted);
+  --aod-faint: #a8a89f;
+  --aod-tile: var(--surface);
+  --aod-line: var(--border);
+  --aod-gold: var(--gold);
+  --aod-gold-glow: rgba(194, 97, 12, 0.22);
+  --aod-gold-line: var(--gold-line);
+  --aod-blue: var(--accent);
+  --aod-blue-glow: rgba(27, 90, 122, 0.18);
+  --aod-wave-idle: #c9c7bd;
+  background: var(--aod-bg);
+  color: var(--aod-text);
   opacity: 0;
   transition: opacity 0.45s ease;
+}
+
+[data-theme="dark"] .aod {
+  --aod-bg: #000;
+  --aod-text: #e6edf3;
+  --aod-muted: #9da7b3;
+  --aod-faint: #484f58;
+  --aod-tile: #05070a;
+  --aod-line: #1c2128;
+  --aod-gold: #ffd166;
+  --aod-gold-glow: rgba(255, 209, 102, 0.3);
+  --aod-gold-line: rgba(255, 209, 102, 0.22);
+  --aod-blue: #58a6ff;
+  --aod-blue-glow: rgba(88, 166, 255, 0.28);
+  --aod-wave-idle: #3b4a5d;
 }
 
 .aod[hidden] {
@@ -49,13 +77,13 @@
   font-family: var(--serif);
   font-size: 2.1rem;
   font-weight: 500;
-  color: #e6edf3;
+  color: var(--aod-text);
 }
 
 .aod-role {
   margin-top: 2px;
   font-size: 0.92rem;
-  color: #8b949e;
+  color: var(--aod-muted);
 }
 
 .aod-status {
@@ -64,7 +92,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #58a6ff;
+  color: var(--aod-blue);
 }
 
 /* the signal line: calm at rest, oscillates with the highlight in focus */
@@ -91,25 +119,30 @@
 }
 
 .aod-hl {
-  --hl: #58a6ff;
-  --hl-glow: rgba(88, 166, 255, 0.28);
+  --hl: var(--aod-blue);
+  --hl-glow: var(--aod-blue-glow);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   padding: 18px 12px 16px;
-  border: 1px solid #1c2128;
+  border: 1px solid var(--aod-line);
   border-radius: 14px;
-  background: #05070a;
-  cursor: default;
+  background: var(--aod-tile);
+  cursor: pointer;
   outline: none;
   transition: border-color 0.25s, box-shadow 0.25s, opacity 0.25s, transform 0.25s;
 }
 
 .aod-hl.gold {
-  --hl: #ffd166;
-  --hl-glow: rgba(255, 209, 102, 0.3);
-  border-color: rgba(255, 209, 102, 0.22);
+  --hl: var(--aod-gold);
+  --hl-glow: var(--aod-gold-glow);
+  border-color: var(--aod-gold-line);
+}
+
+.aod-hl:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 2px;
 }
 
 .aod-hl:hover,
@@ -146,7 +179,7 @@
   max-width: 230px;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: #9da7b3;
+  color: var(--aod-muted);
 }
 
 .aod-secondary .aod-label {
@@ -166,9 +199,9 @@
   gap: 7px;
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid #30363d !important;
+  border: 1px solid var(--aod-line) !important;
   background: transparent;
-  color: #c9d1d9;
+  color: var(--aod-text);
   font-family: var(--sans);
   font-size: 0.8rem;
   font-weight: 600;
@@ -178,12 +211,12 @@
 
 .aod-btn:hover,
 .aod-btn:focus-visible {
-  color: #58a6ff;
-  border-color: #58a6ff !important;
+  color: var(--aod-blue);
+  border-color: var(--aod-blue) !important;
 }
 
 .aod-btn:focus-visible {
-  outline: 2px solid #58a6ff;
+  outline: 2px solid var(--aod-blue);
   outline-offset: 2px;
 }
 
@@ -192,7 +225,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #484f58;
+  color: var(--aod-faint);
 }
 
 @media (max-width: 640px) {

@@ -1,10 +1,20 @@
 // Low power mode: a one-screen overview styled like a watch's always-on display.
-// A signal line sits above the highlights. At rest it barely moves; hovering or
-// focusing a highlight makes it oscillate, harder and faster for the gold
-// (top-priority) ones than for the blue ones. All changes are eased.
+// A signal line sits above the highlights. At rest it is a flat line; hovering or
+// focusing a highlight makes it oscillate by that highlight's data-energy (the A1
+// patent most, then -4 s, then ICPC, then the blue ones). All changes are eased.
+// Clicking a highlight wakes the full site at the matching section.
+// Colours come from the CSS, so the screen follows the light or dark theme.
 
-const IDLE = { energy: 0.08, color: [59, 74, 93] };
-const COLORS = { gold: [255, 209, 102], blue: [88, 166, 255] };
+const parseColor = (() => {
+  const ctx = document.createElement('canvas').getContext('2d');
+  return (value) => {
+    ctx.fillStyle = '#000';
+    ctx.fillStyle = value.trim() || '#000';
+    const v = ctx.fillStyle;
+    if (v.startsWith('#')) return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16));
+    return v.match(/[\d.]+/g).slice(0, 3).map(Number);
+  };
+})();
 
 function initWave(canvas, face) {
   const ctx = canvas.getContext('2d');
@@ -14,8 +24,22 @@ function initWave(canvas, face) {
   let raf = null;
   let last = 0;
   let phase = 0;
-  let target = { energy: IDLE.energy, color: IDLE.color, glow: 0 };
-  const now = { energy: IDLE.energy, color: [...IDLE.color], glow: 0 };
+  let palette = { idle: [128, 128, 128], gold: [255, 209, 102], blue: [88, 166, 255] };
+  let target = { energy: 0, color: palette.idle, glow: 0 };
+  const now = { energy: 0, color: [...palette.idle], glow: 0 };
+
+  const readPalette = () => {
+    const css = getComputedStyle(canvas.closest('.aod'));
+    palette = {
+      idle: parseColor(css.getPropertyValue('--aod-wave-idle')),
+      gold: parseColor(css.getPropertyValue('--aod-gold')),
+      blue: parseColor(css.getPropertyValue('--aod-blue')),
+    };
+    target.color = palette.idle;
+    now.color = [...palette.idle];
+    now.energy = 0;
+    now.glow = 0;
+  };
 
   const resize = () => {
     const dpr = window.devicePixelRatio || 1;
@@ -29,8 +53,8 @@ function initWave(canvas, face) {
   const draw = () => {
     ctx.clearRect(0, 0, w, h);
     const mid = h / 2;
-    const amp = 2 + now.energy * (h * 0.42);
-    const cycles = 2.2 + now.energy * 4.5; // more waves across the line at higher energy
+    const amp = now.energy * (h * 0.44); // zero energy: a plain straight line
+    const cycles = 1.5 + now.energy * 5; // more waves across the line at higher energy
     const k = (Math.PI * 2 * cycles) / w;
     const [r, g, b] = now.color.map(Math.round);
     ctx.lineWidth = 2;
@@ -55,18 +79,18 @@ function initWave(canvas, face) {
     now.energy += (target.energy - now.energy) * ease;
     now.glow += (target.glow - now.glow) * ease;
     now.color = now.color.map((c, i) => c + (target.color[i] - c) * ease);
-    phase += dt * (0.8 + now.energy * 9); // speed rises with energy
+    phase += dt * now.energy * 10; // speed rises with energy
     draw();
     raf = requestAnimationFrame(frame);
   };
 
   const setTarget = (item) => {
     if (!item) {
-      target = { energy: IDLE.energy, color: IDLE.color, glow: 0 };
+      target = { energy: 0, color: palette.idle, glow: 0 };
       face.classList.remove('is-focusing');
     } else {
       const gold = item.classList.contains('gold');
-      target = { energy: Number(item.dataset.energy) || 0.5, color: gold ? COLORS.gold : COLORS.blue, glow: 1 };
+      target = { energy: Number(item.dataset.energy) || 0.5, color: gold ? palette.gold : palette.blue, glow: 1 };
       face.classList.add('is-focusing');
     }
     face.querySelectorAll('.aod-hl').forEach((el) => el.classList.toggle('is-hot', el === item));
@@ -78,13 +102,13 @@ function initWave(canvas, face) {
     item.addEventListener('mouseleave', () => setTarget(null));
     item.addEventListener('focus', () => setTarget(item));
     item.addEventListener('blur', () => setTarget(null));
-    item.addEventListener('click', () => setTarget(item)); // touch screens have no hover
   });
 
   window.addEventListener('resize', () => { if (raf || reduced) { resize(); draw(); } });
 
   return {
     start() {
+      readPalette();
       resize();
       if (reduced) { draw(); return; }
       last = performance.now();
@@ -117,18 +141,31 @@ export function initLowPower() {
     wave.start();
   };
 
-  const close = () => {
+  const close = ({ focus = true } = {}) => {
     if (aod.hidden) return;
     wave.stop();
     aod.classList.remove('is-visible');
     aod.hidden = true;
     document.documentElement.classList.remove('aod-open');
     toggle.setAttribute('aria-pressed', 'false');
-    toggle.focus();
+    if (focus) toggle.focus({ preventScroll: true });
   };
 
+  // A highlight wakes the site straight at its section.
+  const goTo = (item) => {
+    const section = document.querySelector(item.dataset.target);
+    close({ focus: false });
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  face.querySelectorAll('.aod-hl[data-target]').forEach((item) => {
+    item.addEventListener('click', () => goTo(item));
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(item); }
+    });
+  });
+
   toggle.addEventListener('click', open);
-  exitBtn.addEventListener('click', close);
+  exitBtn.addEventListener('click', () => close());
 
   // Tapping anywhere that isn't a link, button or highlight wakes the full site.
   aod.addEventListener('click', (e) => {

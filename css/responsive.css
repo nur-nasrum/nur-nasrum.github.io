@@ -3,7 +3,6 @@
   .theme-toggle,
   .rail-icon,
   .research-item,
-  .collaborator-card,
   .award-item,
   .talk-card,
   .talk-dot,
@@ -133,7 +132,4 @@
   }
 
 
-  .collaborators-grid {
-    grid-template-columns: 1fr;
-  }
 }

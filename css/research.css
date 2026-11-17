@@ -30,15 +30,76 @@
 }
 
 .research-item.is-patent {
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--gold);
-  border-radius: 6px;
+  border: 1px solid var(--gold-line);
+  background: linear-gradient(120deg, var(--gold-soft), var(--surface) 60%);
+}
+
+.research-item.is-patent .research-fig {
+  border-right-color: var(--gold-line);
 }
 
 .research-item.is-patent:hover,
 .research-item.is-patent:focus-within {
-  border-color: var(--border);
-  border-left-color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* Cards with a destination: the whole card is the link, it lifts and zooms slightly */
+.research-item.has-link {
+  position: relative;
+  cursor: pointer;
+}
+
+.research-item.has-link:hover,
+.research-item.has-link:focus-within {
+  transform: translateY(-2px) scale(1.012);
+}
+
+.card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: none !important;
+  border-radius: inherit;
+}
+
+.card-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A real figure (image) that opens large in the viewer */
+.research-fig.is-image {
+  padding: 10px;
+}
+
+.research-fig-link {
+  position: relative;
+  z-index: 2;
+  display: block;
+  border: none !important;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #fff;
+}
+
+.research-fig-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.25s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.research-fig-link:hover img,
+.research-fig-link:focus-visible img {
+  transform: scale(1.04);
+}
+
+.research-fig-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .research-body {
