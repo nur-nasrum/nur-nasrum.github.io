@@ -35,8 +35,18 @@ export function initNav() {
     moveIndicator(link);
   };
 
+  // On narrow screens the bar lives under the hero instead of above it.
+  const home = { parent: nav.parentNode, next: nav.nextSibling };
+  const rail = document.querySelector('.rail');
+  const stacked = window.matchMedia('(max-width: 900px)');
+  const place = () => {
+    if (stacked.matches && rail) rail.after(nav);
+    else home.parent.insertBefore(nav, home.next);
+    moveIndicator(active);
+  };
+
   const update = () => {
-    nav.classList.toggle('is-scrolled', window.scrollY > 4);
+    nav.classList.toggle('is-scrolled', window.scrollY > 4 && nav.getBoundingClientRect().top <= 0.5);
     const line = nav.offsetHeight + window.innerHeight * 0.3;
     let current = null;
     for (const s of sections) {
@@ -53,6 +63,9 @@ export function initNav() {
     ticking = true;
     requestAnimationFrame(() => { ticking = false; update(); });
   };
+
+  stacked.addEventListener('change', () => { place(); onScroll(); });
+  place();
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => { moveIndicator(active); onScroll(); });

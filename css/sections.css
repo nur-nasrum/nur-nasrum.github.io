@@ -126,7 +126,6 @@
 
 .talk.is-gold .talk-card {
   border-color: var(--gold-line);
-  background: linear-gradient(120deg, var(--gold-soft), var(--surface) 60%);
 }
 
 .talk.is-gold:hover .talk-card {

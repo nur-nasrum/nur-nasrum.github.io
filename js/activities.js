@@ -1,10 +1,12 @@
-// Activities: each card runs its own 3 s timer, offset by 1 s from its neighbour,
-// so the cards never change together. Each photo carries its own description
-// (data-desc), which swaps in with the photo.
+// Activities: a calm slideshow. Only one card changes at a time: every 3 s the
+// next card in line moves to its next photo, so each photo stays up for 9 s,
+// long enough to look at it and read its caption. A card holds still while it
+// is hovered, focused or its description is opened, and nothing runs off screen.
+// Each photo carries its own description (data-desc), clamped to three lines;
+// clicking the description shows all of it.
 // Clicking a card opens a gallery with the description over the photo,
 // tabs to switch activity, arrows / swipe / keyboard to move between photos.
-const STEP_MS = 3000;
-const OFFSET_MS = 1000;
+const STEP_MS = 3000; // gap between one card changing and the next
 const FOCUSABLE = 'button:not([disabled])';
 
 export function initActivities() {
@@ -35,44 +37,76 @@ export function initActivities() {
     clearTimeout(d.descTimer);
     d.descTimer = setTimeout(() => {
       d.descEl.textContent = descOf(d, d.index);
-      d.descEl.classList.remove('is-changing');
+      d.descEl.classList.remove('is-changing', 'is-expanded');
+      d.held = false;
+      fit(d);
     }, 300);
   };
 
-  // ---- auto rotation: an independent timer per card, staggered
+  // ---- descriptions: three lines, click to show the rest
+  const fit = (d) => {
+    const el = d.descEl;
+    el.classList.remove('is-clamped');
+    if (el.classList.contains('is-expanded')) return;
+    const clamped = el.scrollHeight > el.clientHeight + 1;
+    el.classList.toggle('is-clamped', clamped);
+    if (clamped) {
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-expanded', 'false');
+    } else {
+      el.removeAttribute('role');
+      el.removeAttribute('tabindex');
+      el.removeAttribute('aria-expanded');
+    }
+  };
+  const toggleDesc = (d) => {
+    const el = d.descEl;
+    if (!el.classList.contains('is-clamped') && !el.classList.contains('is-expanded')) return;
+    const open = !el.classList.contains('is-expanded');
+    el.classList.toggle('is-expanded', open);
+    el.classList.toggle('is-clamped', !open);
+    el.setAttribute('aria-expanded', String(open));
+    d.held = open;
+  };
+  data.forEach((d) => {
+    d.descEl.addEventListener('click', () => toggleDesc(d));
+    d.descEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDesc(d); }
+    });
+    d.descEl.addEventListener('transitionend', () => fit(d));
+  });
+  const fitAll = () => data.forEach(fit);
+  window.addEventListener('resize', fitAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  fitAll();
+
+  // ---- slideshow: one card at a time, in turn
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let galleryOpen = false;
-  let running = false;
+  let turn = 0;
+  let timer = null;
 
   data.forEach((d) => {
-    d.hovered = false;
+    const media = d.card.querySelector('.activity-media');
     d.card.addEventListener('mouseenter', () => { d.hovered = true; });
     d.card.addEventListener('mouseleave', () => { d.hovered = false; });
+    media.addEventListener('focus', () => { d.hovered = true; });
+    media.addEventListener('blur', () => { d.hovered = false; });
   });
 
-  const tick = (d) => {
-    if (galleryOpen || document.hidden || d.hovered || d.slides.length < 2) return;
-    show(d, d.index + 1);
+  const step = () => {
+    if (galleryOpen || document.hidden) return;
+    const d = data[turn % data.length];
+    turn += 1;
+    if (!d.hovered && !d.held && d.slides.length > 1) show(d, d.index + 1);
   };
-  const start = () => {
-    if (reduced || running) return;
-    running = true;
-    data.forEach((d, i) => {
-      d.startTimer = setTimeout(() => {
-        tick(d);
-        d.timer = setInterval(() => tick(d), STEP_MS);
-      }, STEP_MS + i * OFFSET_MS);
-    });
-  };
-  const stop = () => {
-    running = false;
-    data.forEach((d) => { clearTimeout(d.startTimer); clearInterval(d.timer); });
-  };
+  const start = () => { if (!reduced && !timer) timer = setInterval(step, STEP_MS); };
+  const stop = () => { clearInterval(timer); timer = null; };
 
-  // Only rotate while the section is on screen.
   const section = document.getElementById('activities');
   if ('IntersectionObserver' in window && section) {
-    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { threshold: 0.15 }).observe(section);
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { threshold: 0.2 }).observe(section);
   } else {
     start();
   }

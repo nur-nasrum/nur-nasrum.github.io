@@ -31,7 +31,6 @@
 
 .research-item.is-patent {
   border: 1px solid var(--gold-line);
-  background: linear-gradient(120deg, var(--gold-soft), var(--surface) 60%);
 }
 
 .research-item.is-patent .research-fig {

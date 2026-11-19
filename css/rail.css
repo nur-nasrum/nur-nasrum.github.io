@@ -90,11 +90,10 @@
 }
 
 .rail-interests {
-  padding: 14px 16px 14px;
-  border: 1px solid var(--hover-border);
-  border-radius: 10px;
-  background: linear-gradient(160deg, var(--accent-light), var(--surface) 70%);
-  box-shadow: var(--shadow);
+  padding: 14px 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
 }
 
 .rail-label {
@@ -104,12 +103,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--hover-border);
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  margin-bottom: 8px;
 }
 
 .rail-interest-list {
@@ -171,23 +165,6 @@
 .rail-icon:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-/* CV: same circle as the other icons, accent ring so it reads as the main action */
-.rail-icon.rail-icon-cv {
-  border-color: var(--accent) !important;
-  color: var(--accent);
-}
-
-.rail-icon.rail-icon-cv:hover,
-.rail-icon.rail-icon-cv:focus-visible {
-  background: var(--accent);
-  color: var(--surface);
-}
-
-[data-theme="dark"] .rail-icon.rail-icon-cv:hover,
-[data-theme="dark"] .rail-icon.rail-icon-cv:focus-visible {
-  color: var(--bg);
 }
 
 .rail-icon-text {

@@ -31,9 +31,10 @@ a:hover {
 }
 
 .page {
+  --page-pad: 32px;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--page-pad);
 }
 
 section {
@@ -49,20 +50,21 @@ section {
   font-size: 1.02rem;
   line-height: 1.78;
   color: var(--text);
-  max-width: 640px;
+  max-width: 1320px;
   margin-bottom: 22px;
 }
 
 .hero-note {
   padding: 10px 14px;
-  border-left: 3px solid var(--accent);
-  background: var(--accent-light);
+  border-left: 3px solid var(--gold);
+  background: var(--gold-soft);
   border-radius: 0 6px 6px 0;
   font-size: 0.95rem;
 }
 
 .hero-note strong {
   font-weight: 600;
+  color: var(--gold);
 }
 
 .interests {

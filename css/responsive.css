@@ -14,8 +14,58 @@
 
 @media (max-width: 900px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+
+  /* The page opens on the hero; the section bar sits below it and sticks once reached */
+  .layout > nav {
+    min-width: 0;
+    margin: -24px calc(-1 * var(--page-pad)) 0;
+  }
+
+  nav .inner {
+    padding: 0 var(--page-pad);
+    min-height: 50px;
+    gap: 10px;
+  }
+
+  .nav-brand {
+    display: none;
+  }
+
+  .nav-links {
+    flex: 1;
+    min-width: 0;
+    gap: 18px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 0;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links li {
+    flex: none;
+  }
+
+  .theme-toggle,
+  .lp-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  section,
+  #intro {
+    scroll-margin-top: 64px;
+  }
+
+  #intro {
+    padding-top: 36px;
   }
 
   .rail {
@@ -71,44 +121,12 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: 0 20px;
-  }
-
-  nav .inner {
-    padding: 8px 20px 0;
-    flex-wrap: wrap;
-    min-height: auto;
-    gap: 4px 12px;
-  }
-
-  .nav-actions {
-    margin-left: auto;
-  }
-
-  /* One swipeable row of links instead of a tall wrapped block */
-  .nav-links {
-    order: 3;
-    width: calc(100% + 40px);
-    margin: 0 -20px;
-    padding: 0 20px 8px;
-    gap: 18px;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .nav-links::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-links li {
-    flex: none;
+    --page-pad: 20px;
   }
 
   section,
   #intro {
-    scroll-margin-top: 112px;
+    scroll-margin-top: 64px;
   }
 
   .rail {
