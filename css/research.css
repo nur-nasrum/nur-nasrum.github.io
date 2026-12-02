@@ -22,8 +22,8 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.research-item:hover,
-.research-item:focus-within {
+.research-item.has-link:hover,
+.research-item.has-link:focus-within {
   border-color: var(--hover-border);
   box-shadow: var(--shadow);
   transform: translateY(-1px);
@@ -37,8 +37,8 @@
   border-right-color: var(--gold-line);
 }
 
-.research-item.is-patent:hover,
-.research-item.is-patent:focus-within {
+.research-item.is-patent.has-link:hover,
+.research-item.is-patent.has-link:focus-within {
   border-color: var(--gold);
 }
 
@@ -66,24 +66,50 @@
   outline-offset: 2px;
 }
 
-/* A real figure (image) that opens large in the viewer */
+/* A real figure (image) that opens large in the viewer. The enlarge link fills the
+   whole figure and sits above the card link, so a click anywhere on it enlarges. */
 .research-fig.is-image {
-  padding: 10px;
+  padding: 0;
+  align-items: stretch;
+}
+
+/* A plain picture: no enlarge link, so a click falls through to the card's own link */
+.research-fig.is-photo {
+  position: relative;
+  min-height: 210px;
+}
+
+/* The photo keeps its own proportions and fills whatever space the card gives it */
+.research-fig.is-photo img {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  object-fit: contain;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .research-fig-link {
   position: relative;
   z-index: 2;
-  display: block;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
   border: none !important;
-  border-radius: 4px;
-  overflow: hidden;
   cursor: zoom-in;
+}
+
+.research-fig-link img {
+  border-radius: 4px;
   background: #fff;
 }
 
 .research-fig-link img {
   display: block;
+  min-width: 0;
   width: 100%;
   height: auto;
   transition: transform 0.25s;

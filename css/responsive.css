@@ -147,6 +147,11 @@
 
   .news-item {
     grid-template-columns: 76px 1fr;
+    gap: 34px;
+  }
+
+  .news-icon {
+    left: -26px;
   }
 
 

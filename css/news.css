@@ -6,8 +6,8 @@
 .news-item {
   display: grid;
   grid-template-columns: 90px 1fr;
-  gap: 16px;
-  padding: 8px 0;
+  gap: 40px; /* 16px, plus a 24px gutter where the icons hang */
+  padding: 9px 0;
 }
 
 .news-date {
@@ -61,4 +61,26 @@
 .more-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* small line icon before the prominent entries, same family as the Awards section */
+.news-text {
+  position: relative;
+}
+
+.news-icon {
+  position: absolute;
+  left: -30px;
+  top: 0;
+  width: 18px;
+  height: 1.6em; /* the text's line height, so the icon centres on the first line */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95em;
+  color: var(--accent);
+}
+
+.news-icon.is-gold {
+  color: var(--gold);
 }

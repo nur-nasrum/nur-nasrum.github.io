@@ -2,7 +2,8 @@
 // next card in line moves to its next photo, so each photo stays up for 9 s,
 // long enough to look at it and read its caption. A card holds still while it
 // is hovered, focused or its description is opened, and nothing runs off screen.
-// Each photo carries its own description (data-desc), clamped to three lines;
+// Each photo carries its own description (data-desc), clamped to two lines
+// (Photography shows the photo's title, data-caption, instead);
 // clicking the description shows all of it.
 // Clicking a card opens a gallery with the description over the photo,
 // tabs to switch activity, arrows / swipe / keyboard to move between photos.
@@ -13,9 +14,27 @@ export function initActivities() {
   const cards = [...document.querySelectorAll('.activity-card')];
   if (!cards.length) return;
 
+  // Photography changes order on every load
+  const photo = cards.find((c) => c.dataset.activity === 'photography');
+  if (photo) {
+    const slides = [...photo.querySelectorAll('.activity-slide')];
+    for (let i = slides.length - 1; i > 0; i--) {
+      const k = Math.floor(Math.random() * (i + 1));
+      [slides[i], slides[k]] = [slides[k], slides[i]];
+    }
+    const anchor = photo.querySelector('.activity-count');
+    slides.forEach((el, i) => {
+      el.classList.toggle('is-active', i === 0);
+      anchor.before(el);
+    });
+    photo.querySelector('.activity-desc').textContent = slides[0].dataset.caption || '';
+  }
+
   const data = cards.map((card) => ({
     card,
     title: card.querySelector('.activity-title span').textContent,
+    // Photography shows each photo's title rather than a description
+    isPhoto: card.dataset.activity === 'photography',
     icon: card.querySelector('.act-icon').outerHTML,
     descEl: card.querySelector('.activity-desc'),
     slides: [...card.querySelectorAll('.activity-slide')],
@@ -23,7 +42,7 @@ export function initActivities() {
     index: 0,
   }));
 
-  const descOf = (d, i) => d.slides[i].dataset.desc || '';
+  const descOf = (d, i) => (d.isPhoto ? d.slides[i].dataset.caption : d.slides[i].dataset.desc) || '';
 
   const show = (d, i) => {
     const next = (i + d.slides.length) % d.slides.length;
@@ -43,7 +62,7 @@ export function initActivities() {
     }, 300);
   };
 
-  // ---- descriptions: three lines, click to show the rest
+  // ---- descriptions: two lines, click to show the rest
   const fit = (d) => {
     const el = d.descEl;
     el.classList.remove('is-clamped');
@@ -85,7 +104,6 @@ export function initActivities() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let galleryOpen = false;
   let turn = 0;
-  let timer = null;
 
   data.forEach((d) => {
     const media = d.card.querySelector('.activity-media');
@@ -95,21 +113,20 @@ export function initActivities() {
     media.addEventListener('blur', () => { d.hovered = false; });
   });
 
+  const section = document.getElementById('activities');
+  const onScreen = () => {
+    if (!section) return true;
+    const r = section.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.8 && r.bottom > window.innerHeight * 0.2;
+  };
+
   const step = () => {
-    if (galleryOpen || document.hidden) return;
+    if (galleryOpen || document.hidden || !onScreen()) return;
     const d = data[turn % data.length];
     turn += 1;
     if (!d.hovered && !d.held && d.slides.length > 1) show(d, d.index + 1);
   };
-  const start = () => { if (!reduced && !timer) timer = setInterval(step, STEP_MS); };
-  const stop = () => { clearInterval(timer); timer = null; };
-
-  const section = document.getElementById('activities');
-  if ('IntersectionObserver' in window && section) {
-    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { threshold: 0.2 }).observe(section);
-  } else {
-    start();
-  }
+  if (!reduced) setInterval(step, STEP_MS);
 
   // ---- gallery
   let box = null;
@@ -138,6 +155,7 @@ export function initActivities() {
           <img class="act-lb-img" alt="" draggable="false">
           <figcaption class="act-lb-caption">
             <div class="act-lb-title"></div>
+            <div class="act-lb-rule" aria-hidden="true"></div>
             <div class="act-lb-photo"></div>
             <p class="act-lb-desc"></p>
           </figcaption>
@@ -149,6 +167,7 @@ export function initActivities() {
       tabs: [...box.querySelectorAll('.act-lb-tab')],
       count: box.querySelector('.act-lb-count'),
       img: box.querySelector('.act-lb-img'),
+      caption: box.querySelector('.act-lb-caption'),
       title: box.querySelector('.act-lb-title'),
       photo: box.querySelector('.act-lb-photo'),
       desc: box.querySelector('.act-lb-desc'),
@@ -199,8 +218,10 @@ export function initActivities() {
     els.img.style.animation = '';
     els.title.innerHTML = `${d.icon}<span></span>`;
     els.title.querySelector('span').textContent = d.title;
+    els.caption.classList.toggle('is-photo', d.isPhoto);
     els.photo.textContent = slide.dataset.caption || '';
-    els.desc.textContent = descOf(d, idx);
+    els.desc.textContent = d.isPhoto ? '' : descOf(d, idx);
+    els.desc.hidden = d.isPhoto || !els.desc.textContent;
     els.count.textContent = `${idx + 1} / ${d.slides.length}`;
     els.tabs.forEach((tab, t) => tab.setAttribute('aria-selected', String(t === a)));
   };

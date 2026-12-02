@@ -15,3 +15,7 @@ initNav();
 initLowPower();
 initActivities();
 initJourney();
+
+// Footer year follows the calendar
+const year = document.getElementById('footer-year');
+if (year) year.textContent = new Date().getFullYear();

@@ -54,10 +54,15 @@ section {
   margin-bottom: 22px;
 }
 
+.hero-bio strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
 .hero-note {
   padding: 10px 14px;
   border-left: 3px solid var(--gold);
-  background: var(--gold-soft);
+  background: var(--gold-tint);
   border-radius: 0 6px 6px 0;
   font-size: 0.95rem;
 }
@@ -109,11 +114,44 @@ h2::after {
 }
 
 footer {
-  padding: 36px 0 42px;
-  text-align: center;
-  font-size: 0.82rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 0;
+  margin-top: 28px;
+  padding: 22px 0 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--secondary);
+}
+
+.footer-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+/* the dot sits between items, outside every link */
+.footer-item + .footer-item::before {
+  content: '·';
+  margin: 0 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.footer-year {
   color: var(--muted);
-  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+footer a {
+  color: var(--text);
+  font-weight: 500;
+}
+
+footer a:hover {
+  color: var(--accent);
 }
 
 [data-theme="dark"] .tag.accent,
@@ -130,6 +168,4 @@ footer {
   border-bottom: none;
 }
 
-.footer-meta {
-  margin-top: 10px;
-}
+

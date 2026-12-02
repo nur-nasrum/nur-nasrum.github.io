@@ -135,8 +135,8 @@
 .activity-desc {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   transition: opacity 0.35s ease;
 }
@@ -163,9 +163,8 @@
 }
 
 svg.act-icon {
-  width: 1.05em;
-  height: 1.05em;
-  font-size: 1.05rem;
+  width: 18px;
+  height: 18px;
 }
 
 .activity-desc.is-changing {
@@ -337,6 +336,42 @@ svg.act-icon {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #ffd166;
+}
+
+.act-lb-rule {
+  display: none;
+}
+
+/* Photography: title only, centred along the bottom of the photo */
+.act-lb-caption.is-photo {
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 24px 20px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.4) 60%, transparent);
+  text-align: center;
+}
+
+.act-lb-caption.is-photo .act-lb-rule {
+  display: block;
+  width: 36px;
+  height: 1px;
+  margin: 8px 0 10px;
+  background: #ffd166;
+  opacity: 0.8;
+}
+
+.act-lb-caption.is-photo .act-lb-photo {
+  margin: 0;
+  max-width: 640px;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .act-lb-desc {

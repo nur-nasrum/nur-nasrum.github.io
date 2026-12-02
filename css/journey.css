@@ -1,27 +1,65 @@
-/* Intro: text on the left, a vertical journey on the right (2020 at the bottom, today at the top) */
+/* Intro: text on the left; on the right a vertical line from IUT-OIC (2020, bottom)
+   to Samsung Research (2024) and today (top), with a few milestones floating beside it */
 #intro {
   container-type: inline-size;
 }
 
 .intro-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 270px;
-  gap: 36px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 48px;
+  align-items: stretch;
 }
 
+/* spans the full height of the intro text, right edge of the column;
+   it only scrolls once the journey is taller than the intro */
 .journey {
   position: relative;
+  justify-self: end;
+  width: 260px;
 }
 
 .journey-scroll {
-  height: 360px;
+  position: absolute;
+  inset: 0;
   overflow-y: auto;
   scrollbar-width: none;
-  /* soft fade at both ends so the line runs out of view instead of being cut */
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34px, #000 calc(100% - 34px), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 34px, #000 calc(100% - 34px), transparent);
-  border-radius: 6px;
+}
+
+/* fade the ends only when there is more to scroll that way */
+.journey.can-up .journey-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36px);
+  mask-image: linear-gradient(to bottom, transparent, #000 36px);
+}
+
+.journey.can-down .journey-scroll {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 36px);
+  mask-image: linear-gradient(to top, transparent, #000 36px);
+}
+
+.journey.can-up.can-down .journey-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+
+.journey-arrow {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.journey-arrow.is-up { top: -4px; }
+.journey-arrow.is-down { bottom: -4px; }
+
+.journey.can-up .journey-arrow.is-up,
+.journey.can-down .journey-arrow.is-down {
+  opacity: 1;
 }
 
 .journey-scroll::-webkit-scrollbar {
@@ -31,142 +69,56 @@
 .journey-scroll:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+  border-radius: 6px;
 }
 
-.journey-list {
-  --j-year: 46px;
-  --j-line: calc(var(--j-year) + 10px);
+.journey-map {
   position: relative;
-  list-style: none;
-  padding: 40px 0;
+  height: 100%;
+  min-height: 320px;
 }
 
-/* the track */
-.journey-list::before {
-  content: '';
+/* the line, from 2020 to today, and its fill (set from js/journey.js) */
+.journey-line,
+.journey-fill {
   position: absolute;
-  left: var(--j-line);
-  top: 40px;
-  bottom: 40px;
+  left: 50%;
   width: 1px;
+  bottom: 9%;
+  transform: translateX(-50%);
+}
+
+.journey-line {
+  top: 7%;
   background: var(--border);
 }
 
-/* the fill: rises from 2020 to wherever the middle of the view is */
 .journey-fill {
-  position: absolute;
-  left: calc(var(--j-line) - 0.5px);
-  bottom: 40px;
   width: 2px;
   height: var(--fill, 0px);
   border-radius: 2px;
   background: var(--accent);
-  transition: height 0.12s linear;
 }
 
-.j-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--j-year) 20px minmax(0, 1fr);
+/* the two places sit on the line; logos on the page background, no boxes */
+.j-mark,
+.j-now {
+  position: absolute;
+  left: 50%;
+  bottom: var(--y);
+  transform: translate(-50%, 50%);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  column-gap: 8px;
-  min-height: 46px;
-  padding: 6px 0;
-  opacity: 0.4;
-  transform: translateX(4px);
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.j-step.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-.j-year {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  text-align: right;
-}
-
-.j-dot {
-  justify-self: center;
-  position: relative;
-  z-index: 1;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  background: var(--bg);
-  transition: background 0.2s, transform 0.2s;
-}
-
-.j-step.is-passed .j-dot {
-  background: var(--accent);
-}
-
-.j-step.is-gold .j-dot {
-  border-color: var(--gold);
-}
-
-.j-step.is-gold.is-passed .j-dot {
-  background: var(--gold);
-}
-
-.j-text {
-  font-size: 0.82rem;
-  line-height: 1.4;
-  color: var(--secondary);
-  border-bottom: none;
-}
-
-a.j-text:hover,
-a.j-text:focus-visible {
-  color: var(--accent);
-}
-
-a.j-step:hover .j-dot,
-.j-step:hover .j-dot {
-  transform: scale(1.3);
-}
-
-.j-step.is-gold .j-text {
-  color: var(--gold);
-  font-weight: 600;
-}
-
-/* the two places: a logo chip sits on the line */
-.j-org {
-  min-height: 64px;
-}
-
-.j-org .j-year {
-  color: var(--text);
-  font-weight: 500;
+  gap: 4px;
 }
 
 .j-logo {
-  grid-column: 2 / 4;
-  grid-row: 1;
-  justify-self: start;
-  margin-left: -8px;
-  position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(31, 43, 38, 0.06);
-}
-
-.j-iut .j-logo {
-  width: 36px;
-  padding: 0;
+  padding: 6px 8px;
+  background: var(--bg);
 }
 
 .j-logo img {
@@ -174,78 +126,106 @@ a.j-step:hover .j-dot,
   height: auto;
 }
 
-.j-iut .j-logo img {
-  width: 18px;
+/* dark mode: Samsung's wordmark in white, the IUT emblem on a soft light disc */
+[data-theme="dark"] .j-samsung .j-logo img {
+  filter: brightness(0) invert(0.92);
 }
 
-.j-samsung .j-logo img {
-  width: 70px;
+[data-theme="dark"] .j-iut .j-logo {
+  border-radius: 50%;
+  background: #e9ecef;
 }
 
-.j-org .j-text {
-  grid-column: 3;
-  grid-row: 2;
-  margin-top: 4px;
-  font-family: var(--serif);
-  font-size: 0.98rem;
-  color: var(--text);
+.j-year {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0 4px;
 }
 
-.j-cap .j-year {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.j-cap .j-dot {
-  width: 11px;
-  height: 11px;
+.j-now-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-light);
 }
 
-.j-cap .j-text {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.j-now .j-year {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* milestones float beside the line, alternating sides */
+.j-word {
+  position: absolute;
+  bottom: var(--y);
+  max-width: calc(50% - 16px);
+  transform: translateY(50%);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--secondary);
+  border-bottom: none;
+  opacity: 0.35;
+  transition: opacity 0.4s ease, color 0.15s;
+  animation: j-float 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--d) * -1);
+}
+
+.j-word.j-l {
+  right: calc(50% + 12px);
+  text-align: right;
+}
+
+.j-word.j-r {
+  left: calc(50% + 12px);
+}
+
+.j-word.is-passed {
+  opacity: 1;
+}
+
+.j-word.is-gold {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+a.j-word:hover,
+a.j-word:focus-visible {
   color: var(--accent);
 }
 
-.journey-hint {
-  margin-top: 6px;
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: opacity 0.3s;
+a.j-word.is-gold:hover,
+a.j-word.is-gold:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.journey.is-top .journey-hint {
-  opacity: 0;
+@keyframes j-float {
+  from { transform: translate(0, 50%); }
+  to { transform: translate(0, calc(50% - 5px)); }
 }
 
 @container (max-width: 680px) {
   .intro-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 16px;
   }
 
-  .journey-scroll {
-    height: 320px;
+  .journey {
+    justify-self: center;
+    width: min(320px, 100%);
+    height: 340px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .j-step,
-  .journey-fill,
-  .j-dot {
+  .j-word {
+    animation: none;
     transition: none;
-  }
-
-  .j-step {
     opacity: 1;
-    transform: none;
   }
 }
