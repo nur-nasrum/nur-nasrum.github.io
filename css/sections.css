@@ -223,3 +223,17 @@ a.award-item:focus-visible {
   letter-spacing: 0.02em;
 }
 
+/* Highlighted awards: gold border and icon */
+.award-item.is-gold {
+  border-color: var(--gold-line);
+}
+
+.award-item.is-gold .award-icon {
+  background: var(--gold-tint);
+  color: var(--gold);
+}
+
+a.award-item.is-gold:hover,
+a.award-item.is-gold:focus-visible {
+  border-color: var(--gold);
+}
