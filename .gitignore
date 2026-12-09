@@ -3,3 +3,4 @@
 
 # Original activity photos (full size, may carry GPS metadata); the site uses stripped copies in assets/activities
 data/activities/
+.claude/
